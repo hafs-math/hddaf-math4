@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>هدّاف الرياضيات — رابع ابتدائي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b7a3b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="هدّاف الرياضيات" />
+<style>
+  :root{
+    --grass:#0b7a3b; --grass2:#0f9a4c; --ink:#0f1b2d; --paper:#eef3f0; --card:#fff;
+    --muted:#5b6b85; --border:#d9e3dc; --gold:#d4a017; --red:#c2344d; --blue:#1e3a6e;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+    font-family:system-ui,-apple-system,"Segoe UI","Tajawal","Cairo",Tahoma,Arial,sans-serif}
+  body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh}
+  .wrap{max-width:620px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(160deg,#0b7a3b,#0f9a4c 60%,#14b35b);color:#fff;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 26px 26px;
+    box-shadow:0 6px 20px rgba(11,122,59,.25)}
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px}
+  .ball{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;
+    justify-content:center;font-size:1.4rem;flex-shrink:0}
+  .brand h1{margin:0;font-size:1.05rem;font-weight:900}
+  .brand p{margin:2px 0 0;font-size:.74rem;opacity:.9}
+  .chip{background:rgba(255,255,255,.18);border-radius:14px;padding:7px 12px;text-align:center;min-width:66px}
+  .chip b{display:block;font-size:1.05rem;font-weight:900;line-height:1}
+  .chip span{font-size:.62rem;opacity:.9}
+  .back{background:rgba(255,255,255,.18);border:none;color:#fff;font-family:inherit;font-weight:800;
+    font-size:.82rem;padding:8px 14px;border-radius:12px;cursor:pointer;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-top:14px}
+  .ttl{font-size:1rem;font-weight:900;margin:0 0 4px}
+  .sub{font-size:.78rem;color:var(--muted);line-height:1.8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+  .ch{background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px;text-align:right;
+    cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column;gap:5px;min-height:116px}
+  .ch:active{transform:scale(.985)}
+  .ch .ic{font-size:1.6rem}
+  .ch .nm{font-size:.9rem;font-weight:800;line-height:1.45}
+  .ch .mt{font-size:.72rem;color:var(--muted);font-weight:700}
+  .bar{height:7px;border-radius:999px;background:var(--paper);overflow:hidden;margin-top:auto}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#14b35b,#0b7a3b);border-radius:999px}
+  .lesson{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1px solid var(--border);
+    border-radius:16px;padding:12px;margin-bottom:9px;cursor:pointer;font-family:inherit;color:inherit;text-align:right}
+  .lesson .no{flex:none;width:34px;height:34px;border-radius:11px;background:var(--paper);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem}
+  .lesson .nm{flex:1;font-size:.86rem;font-weight:800;line-height:1.5}
+  .stars{flex:none;font-size:.85rem;letter-spacing:1px}
+  .q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:800}
+  .pitch{display:flex;gap:4px;margin:10px 0 0}
+  .pitch i{flex:1;height:7px;border-radius:999px;background:#dfe7e2}
+  .pitch i.ok{background:#14b35b}
+  .pitch i.no{background:var(--red)}
+  .qbox{background:#fff;border:2px solid var(--border);border-radius:18px;padding:18px 15px;margin-top:14px;
+    font-size:1.08rem;font-weight:800;line-height:2.1;text-align:center}
+  .qbox .big{display:block;font-size:1.7rem;font-weight:900;letter-spacing:2px;margin:8px 0;direction:ltr}
+  .tm{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:.78rem;font-weight:900;color:var(--muted)}
+  .tm .trail{flex:1;height:8px;border-radius:999px;background:#e3eae6;overflow:hidden}
+  .tm .trail i{display:block;height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#14b35b,#0b7a3b);transition:width 1s linear}
+  .tm.warn{color:var(--red)}
+  .tm.warn .trail i{background:linear-gradient(90deg,#f0a92a,#c2344d)}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .opts.one{grid-template-columns:1fr}
+  .opts.one .opt{font-size:.95rem;padding:14px 12px;line-height:1.8}
+  .opt{padding:16px 10px;border-radius:16px;border:2px solid var(--border);background:#fff;
+    font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;color:inherit}
+  .opt:active{transform:scale(.97)}
+  .opt.ok{background:#e7f8ee;border-color:#14b35b;color:#0b5c30}
+  .opt.no{background:#fdeef1;border-color:var(--red);color:#8f1d35}
+  .opt.dim{opacity:.45}
+  .fb{margin-top:13px;padding:12px 14px;border-radius:14px;font-size:.88rem;font-weight:800;line-height:1.8}
+  .fb.ok{background:#e7f8ee;color:#0b5c30;border:1px solid #9fe0bb}
+  .fb.no{background:#fdeef1;color:#8f1d35;border:1px solid #f0c3cd}
+  .brow{display:flex;gap:8px;margin-bottom:4px}
+  .brow .back{flex:1;margin:0}
+  .pbar{display:block;height:9px;background:#e6ece9;border-radius:9px;overflow:hidden;margin-top:6px}
+  .pbar i{display:block;height:100%;border-radius:9px}
+  .srow{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;font-weight:700;margin-top:10px}
+  .btn.vid{background:#c0392b;color:#fff;text-decoration:none;text-align:center}
+  a.btn{text-decoration:none;text-align:center;box-sizing:border-box}
+  .idea{font-size:.95rem;line-height:1.9;color:#1d2b26}
+  .idea b{color:var(--grass)}
+  .gear{background:#fff;border:1px solid var(--border);border-radius:14px;font-size:20px;
+        width:42px;height:42px;cursor:pointer;line-height:1}
+  .btn{display:block;width:100%;margin-top:13px;padding:15px;border:none;border-radius:16px;
+    background:var(--grass);color:#fff;font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer}
+  .btn.alt{background:#fff;color:var(--grass);border:2px solid var(--grass)}
+  .res{text-align:center;padding:10px 0}
+  .res .sc{font-size:3rem;font-weight:900;line-height:1}
+  .res .st{font-size:1.8rem;letter-spacing:4px;margin:8px 0}
+  .tip{font-size:.75rem;color:var(--muted);line-height:1.85;margin-top:9px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">
+    <div class="brand">
+      <div class="ball">⚽</div>
+      <div><h1>هدّاف الرياضيات</h1><p>رابع ابتدائي · الفصل الدراسي الأول</p></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="chip"><b id="totGoals">٠</b><span>هدف</span></div>
+      <button class="gear" data-go="settings" title="الإعدادات">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ أدوات ============ */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function arD(x){ return String(x).replace(/[0-9]/g, function(c){ return AR.charAt(+c); }); }
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(a){ return a[rnd(0,a.length-1)]; }
+function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=rnd(0,i), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+// خيارات عددية: الصحيحة ومعها ثلاثة قريبة منها
+function numOpts(ans, spread){
+  spread = spread || Math.max(2, Math.round(Math.abs(ans)*0.15));
+  var out = [ans], guard = 0;
+  while (out.length < 4 && guard++ < 80){
+    var d = ans + (rnd(0,1) ? 1 : -1) * rnd(1, spread);
+    if (d < 0 || out.indexOf(d) >= 0) continue;
+    out.push(d);
+  }
+  while (out.length < 4) out.push(ans + out.length * 7 + 1);
+  return shuffle(out.map(function(v){ return { t: arD(v), ok: v === ans }; }));
+}
+function txtOpts(ans, others){
+  return shuffle([{t:ans, ok:true}].concat(others.map(function(o){ return {t:o, ok:false}; })));
+}
+function Q(q, opts, tip){ return { q:q, opts:opts, tip:tip || '' }; }
+function big(s){ return '<span class="big">' + s + '</span>'; }
+
+var PLACES = [
+  {v:1,         n:'الآحاد'},
+  {v:10,        n:'العشرات'},
+  {v:100,       n:'المئات'},
+  {v:1000,      n:'آحاد الألوف'},
+  {v:10000,     n:'عشرات الألوف'},
+  {v:100000,    n:'مئات الألوف'},
+  {v:1000000,   n:'آحاد الملايين'},
+  {v:10000000,  n:'عشرات الملايين'},
+  {v:100000000, n:'مئات الملايين'}
+];
+function digitAt(n, p){ return Math.floor(n/p) % 10; }
+function pIndexOf(p){ for (var i=0;i<PLACES.length;i++) if (PLACES[i].v === p) return i; return 0; }
+function placeName(p){ return PLACES[pIndexOf(p)].n; }
+
+// الرقم المقصود يُعلَّم بخطٍّ تحته — كما في الاختبار — فلا يلتبس إن تكرر في العدد
+function markDigit(n, p){
+  var s = String(n), idx = s.length - 1 - pIndexOf(p), out = '';
+  for (var i=0;i<s.length;i++)
+    out += (i === idx)
+      ? '<u style="text-underline-offset:6px;color:#c2344d">' + arD(s.charAt(i)) + '</u>'
+      : arD(s.charAt(i));
+  return '<span dir="ltr" style="display:inline-block;letter-spacing:3px">' + out + '</span>';
+}
+// الصيغة التحليلية: مجموع القيم المنزلية
+function analytic(n){
+  var s = String(n), parts = [];
+  for (var i=0;i<s.length;i++){
+    var d = +s.charAt(i), p = Math.pow(10, s.length-1-i);
+    if (d) parts.push(arD(d*p));
+  }
+  return '<span dir="ltr" style="display:inline-block">' + parts.join(' + ') + '</span>';
+}
+// الصيغة اللفظية
+var W1   = ['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+var W10  = ['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var W11  = ['','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var W100 = ['','مئة','مئتان','ثلاث مئة','أربع مئة','خمس مئة','ست مئة','سبع مئة','ثمان مئة','تسع مئة'];
+function w3(n){
+  var h = Math.floor(n/100), r = n%100, p = [];
+  if (h) p.push(W100[h]);
+  if (r){
+    if (r < 10) p.push(W1[r]);
+    else if (r === 10) p.push('عشرة');
+    else if (r < 20) p.push(W11[r-10]);
+    else { var t = Math.floor(r/10), o = r%10; p.push(o ? W1[o] + ' و' + W10[t] : W10[t]); }
+  }
+  return p.join(' و');
+}
+// التمييز يتبع آخر جزء من العدد: ٣–١٠ جمع (آلاف/ملايين)، وما سواه مفرد منصوب (ألفاً/مليوناً)
+function unitWord(k, one, two, few, many){
+  if (k === 1) return one;
+  if (k === 2) return two;
+  var tail = k % 100;
+  if (tail === 0) return w3(k) + ' ' + one;
+  if (tail >= 3 && tail <= 10) return w3(k) + ' ' + few;
+  return w3(k) + ' ' + many;
+}
+function words(n){
+  if (!n) return 'صفر';
+  var m = Math.floor(n/1000000), k = Math.floor(n/1000)%1000, u = n%1000, p = [];
+  if (m) p.push(unitWord(m, 'مليون', 'مليونان', 'ملايين', 'مليوناً'));
+  if (k) p.push(unitWord(k, 'ألف', 'ألفان', 'آلاف', 'ألفاً'));
+  if (u) p.push(w3(u));
+  return p.join(' و');
+}
+function roundTo(n, p){ return Math.round(n/p) * p; }
+function round10(n){ return roundTo(n,10); }
+
+/* ============ مولّدات الأسئلة — درساً درساً ============ */
+
+/* --- الفصل ١: القيمة المنزلية --- */
+// درس القيمة المنزلية: المنزلة والقيمة المنزلية، والصيغ الثلاث (القياسية والتحليلية واللفظية)
+function pvQ(min, max){
+  var n = rnd(min, max), L = String(n).length, p = 1, guard = 0;
+  do { p = Math.pow(10, rnd(0, L-1)); guard++; } while (digitAt(n,p) === 0 && guard < 25);
+  if (digitAt(n,p) === 0) return pvQ(min, max);
+  var d = digitAt(n,p), mode = rnd(0,5);
+
+  if (mode === 0)
+    return Q('اُكتب <b>القيمة المنزلية</b> للرقم الذي تحته خط:' + big(markDigit(n,p)),
+      numOpts(d*p, d*p), 'القيمة المنزلية = الرقم × قيمة منزلته، ومنزلته هنا ' + placeName(p) + '.');
+
+  if (mode === 1){
+    var others = shuffle(PLACES.slice(0, L).filter(function(x){ return x.v !== p; }))
+      .slice(0,3).map(function(x){ return x.n; });
+    while (others.length < 3) others.push(PLACES[others.length].n);
+    return Q('في أيّ <b>منزلة</b> يقع الرقم الذي تحته خط؟' + big(markDigit(n,p)),
+      txtOpts(placeName(p), others),
+      'المنازل من اليمين: الآحاد، العشرات، المئات، آحاد الألوف، عشرات الألوف، مئات الألوف، آحاد الملايين…');
+  }
+
+  if (mode === 2)
+    return Q('اُكتب بالصيغة <b>القياسية</b>:' + big(analytic(n)),
+      numOpts(n, Math.max(20, Math.pow(10, Math.max(1, L-3)))),
+      'اجمع القيم المنزلية فتحصل على الصيغة القياسية.');
+
+  if (mode === 3){
+    var cand = [n + Math.pow(10, rnd(0,L-1))*rnd(1,3), n - Math.pow(10, rnd(0,L-1))*rnd(1,3), n + rnd(11,99)];
+    var alt = [], seen = {};
+    cand.forEach(function(x){ if (x>0 && x!==n && !seen[x]){ seen[x]=1; alt.push(analytic(x)); } });
+    while (alt.length < 3) alt.push(analytic(n + alt.length + 3));
+    return Q('اُكتب العدد الآتي بالصيغة <b>التحليلية</b>:' + big(arD(n)),
+      txtOpts(analytic(n), alt.slice(0,3)), 'الصيغة التحليلية مجموع القيم المنزلية لأرقام العدد.');
+  }
+
+  if (mode === 4)
+    return Q('اُكتب العدد الآتي بالصيغة <b>القياسية</b>:' + big('«' + words(n) + '»'),
+      numOpts(n, Math.max(100, Math.pow(10, Math.max(1, L-3)))), 'الصيغة القياسية هي كتابته بالأرقام.');
+
+  var c2 = [n + Math.pow(10, rnd(0,L-1))*rnd(1,2), n - rnd(1,9)*Math.pow(10, rnd(0, Math.max(0,L-2))), n + rnd(101,900)];
+  var ws = [], sw = {};
+  c2.forEach(function(x){ if (x>0 && x!==n && !sw[x]){ sw[x]=1; ws.push(words(x)); } });
+  while (ws.length < 3) ws.push(words(n + ws.length + 7));
+  return Q('اُكتب العدد الآتي بالصيغة <b>اللفظية</b>:' + big(arD(n)),
+    txtOpts(words(n), ws.slice(0,3)), 'نقرأ الدورات: الملايين ثم الألوف ثم الآحاد.');
+}
+function g11(){ return pvQ(100000, 999999); }
+function g12(){ return pvQ(1000000, 999999999); }
+function g13(){
+  var a = rnd(10000, 9999999), b = rnd(0,3) ? a + (rnd(0,1)?1:-1)*rnd(1, 90000) : a;
+  if (b < 0) b = a + 500;
+  var ans = a > b ? '&gt;' : (a < b ? '&lt;' : '=');
+  return Q('قارِنْ بين العددين، واكتب الإشارة المناسبة في ◻ :' +
+    big('<span dir="ltr">' + arD(a) + ' ◻ ' + arD(b) + '</span>'),
+    txtOpts(ans, ['&gt;','&lt;','='].filter(function(x){ return x !== ans; })),
+    'نقارن المنازل من اليسار، وأول منزلة تختلف تحسم المقارنة. وفتحة الإشارة إلى العدد الأكبر.');
+}
+function g14(){
+  var s = {}, L = [];
+  while (L.length < 3){ var v = rnd(10000, 99999); if (!s[v]){ s[v]=1; L.push(v); } }
+  var up = rnd(0,1);
+  var sorted = L.slice().sort(function(x,y){ return up ? x-y : y-x; });
+  var fmt = function(arr){ return arr.map(arD).join(' ، '); };
+  var wrong = [fmt(sorted.slice().reverse()), fmt(shuffle(L.slice())), fmt([sorted[1], sorted[0], sorted[2]])];
+  var uniq = [], seen = {};
+  wrong.forEach(function(w){ if (w !== fmt(sorted) && !seen[w]){ seen[w]=1; uniq.push(w); } });
+  while (uniq.length < 3) uniq.push(fmt(shuffle(L.slice())) + ' ');
+  return Q('رتِّبِ الأعداد الآتية ' + (up ? '<b>من الأصغر إلى الأكبر</b>' : '<b>من الأكبر إلى الأصغر</b>') + ':' +
+    big(fmt(L)), txtOpts(fmt(sorted), uniq.slice(0,3)), 'استعن بخط الأعداد: ما على اليمين أكبر.');
+}
+function g15(){
+  var t = rnd(0,2);
+  if (t === 0){
+    var g = rnd(4,9), p = rnd(6,12);
+    return Q('ذهبت ' + arD(g) + ' صديقات إلى مدينة الألعاب، وثمن تذكرة الدخول ' + arD(p) +
+      ' ريالات للواحدة. كم إجمالي ثمن التذاكر؟', numOpts(g*p, 12), 'افهم ← خطّط (ضرب) ← حُلّ ← تحقّق.');
+  }
+  if (t === 1){
+    var m = rnd(50,120), s2 = rnd(10,45);
+    return Q('مع خالد ' + arD(m) + ' ريالاً، أنفق منها ' + arD(s2) + ' ريالاً. كم بقي معه؟',
+      numOpts(m - s2, 9), 'المطلوب: الباقي ← نطرح.');
+  }
+  var box = rnd(5,9), inn = rnd(8,12);
+  return Q('اشترى والدي ' + arD(box) + ' علب من أقلام الرصاص، في كل علبة ' + arD(inn) +
+    ' قلماً. كم قلماً اشترى؟', numOpts(box*inn, 10), 'عدد العلب × ما في كل علبة.');
+}
+function g16(){
+  var opt = pick([{p:100,n:'أقرب مئة'},{p:1000,n:'أقرب ألف'},{p:10000,n:'أقرب عشرة آلاف'}]);
+  var n = rnd(1000, 999999);
+  return Q('قَرِّبِ العدد الآتي إلى <b>' + opt.n + '</b>:' + big(arD(n)),
+    numOpts(roundTo(n, opt.p), opt.p * 2),
+    'انظر الرقم الذي على يمين منزلة التقريب: إن كان ٥ فأكثر نزيد واحداً، وإلا نُبقي.');
+}
+function g17(){
+  var t = rnd(0,1);
+  if (t === 0){
+    var kids = rnd(12,20), a = rnd(2,5), b = rnd(3,6);
+    return Q('في الحديقة ' + arD(kids) + ' طفلاً: ' + arD(a) + ' يلعبون بالأرجوحة و' + arD(b) +
+      ' بالرمل، والبقية بألعاب أخرى. كم عدد الذين يلعبون بالألعاب الأخرى؟',
+      numOpts(kids-a-b, 5), 'اطرح المعلوم من الكلّي.');
+  }
+  var box = rnd(6,9), price = rnd(9,14);
+  return Q('اشترى والدي ' + arD(box) + ' علب، ثمن العلبة ' + arD(price) +
+    ' ريالاً. كم دفع للبائع؟', numOpts(box*price, 11), 'أنشئ جدولاً أو استعمل الضرب.');
+}
+
+/* --- الفصل ٢: الجمع والطرح --- */
+function g21(){
+  var t = rnd(0,2);
+  if (t === 0){
+    var a = rnd(3,9), b = rnd(3,9);
+    return Q('أيُّ خاصيّةٍ استُعملت فيما يأتي؟' + big(arD(a) + ' + ' + arD(b) + ' = ' + arD(b) + ' + ' + arD(a)),
+      txtOpts('خاصية الإبدال', ['خاصية التجميع','خاصية العنصر المحايد','خاصية التوزيع']),
+      'الإبدال: تغيير الترتيب لا يغيّر المجموع.');
+  }
+  if (t === 1){
+    var x = rnd(10,90);
+    return Q('أكمِلْ ما يأتي:' + big(arD(x) + ' + ◻ = ' + arD(x)), numOpts(0, 5),
+      'العنصر المحايد في الجمع هو الصفر.');
+  }
+  var y = rnd(10,99);
+  return Q('أكمِلْ ما يأتي:' + big(arD(y) + ' − ◻ = ' + arD(y)), numOpts(0, 5),
+    'طرح الصفر لا يغيّر العدد.');
+}
+function g22(){
+  var a = rnd(120, 890), b = rnd(120, 890), sub = rnd(0,1);
+  var ra = roundTo(a,100), rb = roundTo(b,100);
+  if (sub && ra < rb){ var t = ra; ra = rb; rb = t; var t2 = a; a = b; b = t2; }
+  var ans = sub ? ra - rb : ra + rb;
+  return Q('<b>قَدِّرْ</b> ناتج الجمع بتقريب كلِّ عدد إلى أقرب مئة:' +
+    big(arD(a) + (sub ? ' − ' : ' + ') + arD(b)), numOpts(ans, 200),
+    'قرّب ثم احسب — الكلمة «تقريباً» تعني التقدير لا الإجابة الدقيقة.');
+}
+function g23(){
+  var a = rnd(200,400), b = rnd(400,700), c = rnd(700,900);
+  var ans = roundTo(a,100)+roundTo(b,100)+roundTo(c,100);
+  return Q('لإقامة حفل يلزم شراء عصائر بـ' + arD(a) + ' ريالاً، وأدوات زينة بـ' + arD(b) +
+    ' ريالاً، وفطائر بـ' + arD(c) + ' ريالاً. فكم ريالاً <b>تقريباً</b> تكلفة الحفل؟',
+    numOpts(ans, 200), 'وردت كلمة «تقريباً» ← نقدّر بالتقريب لأقرب مئة.');
+}
+function g24(){
+  var a = rnd(1000, 8999), b = rnd(1000, 8999);
+  return Q('أوجِدْ ناتج الجمع:' + (rnd(0,1) ? vert(a, b, '+') : big(arD(a) + ' + ' + arD(b))), numOpts(a+b, 120),
+    'اجمع الآحاد ثم العشرات ثم المئات، وأعد التجميع عند الحاجة.');
+}
+function g25(){
+  var a = rnd(2000, 9999), b = rnd(500, 1900);
+  return Q('أوجِدْ ناتج الطرح:' + (rnd(0,1) ? vert(a, b, '−') : big(arD(a) + ' − ' + arD(b))), numOpts(a-b, 110),
+    'اطرح الآحاد أولاً، واستلف من المنزلة التي على اليسار عند الحاجة.');
+}
+function g26(){
+  var a = pick([rnd(3,9)*1000, rnd(3,9)*1000 + rnd(1,9)*1, rnd(2,8)*100*10]);
+  var b = rnd(111, Math.max(222, Math.floor(a/2)));
+  return Q('اِطرَحْ (انتبه للأصفار):' + vert(a, b, '−'), numOpts(a-b, 90),
+    'عند وجود أصفار نستلف من أقرب منزلة لها قيمة.');
+}
+
+/* --- رسوم الفصل الثالث: كما تُعرض في الكتاب --- */
+function tbl(head, rows){
+  return '<table style="width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0">' +
+    '<tr>' + head.map(function(h){
+      return '<th style="border:1px solid #9fb3a8;background:#e7f1ec;padding:7px 6px;font-weight:900">' + h + '</th>';
+    }).join('') + '</tr>' +
+    rows.map(function(r){
+      return '<tr>' + r.map(function(c){
+        return '<td style="border:1px solid #cbd5e1;padding:7px 6px;text-align:center">' + c + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</table>';
+}
+// لوحة الإشارات: كل خمسٍ أربعة خطوط وخامسها مائل
+function tallySvg(n){
+  var g = Math.floor(n/5), r = n%5, x = 4, s = '';
+  var w = g*27 + (r ? r*6 + 4 : 0) + 6;
+  for (var i=0;i<g;i++){
+    for (var j=0;j<4;j++)
+      s += '<line x1="'+(x+j*5)+'" y1="3" x2="'+(x+j*5)+'" y2="19" stroke="#0f1b2d" stroke-width="2"/>';
+    s += '<line x1="'+(x-3)+'" y1="18" x2="'+(x+18)+'" y2="4" stroke="#c2344d" stroke-width="2"/>';
+    x += 27;
+  }
+  for (var k=0;k<r;k++)
+    s += '<line x1="'+(x+k*6)+'" y1="3" x2="'+(x+k*6)+'" y2="19" stroke="#0f1b2d" stroke-width="2"/>';
+  return '<svg width="'+Math.max(w,16)+'" height="22" style="vertical-align:middle">'+s+'</svg>';
+}
+function axisTop(vals){ var mx = Math.max.apply(null, vals); var st = Math.ceil(mx/5) || 1; return { st:st, top:st*5 }; }
+function barsSvg(labels, vals, yTitle){
+  var W=320, H=190, padL=30, padB=34, A = axisTop(vals), s='';
+  var plotH = H - padB - 12, bw = (W - padL - 10) / labels.length;
+  for (var i=0;i<=5;i++){
+    var y = 12 + plotH*(i/5), v = A.top - A.st*i;
+    s += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-6)+'" y2="'+y+'" stroke="#e1e9e4"/>' +
+         '<text x="'+(padL-4)+'" y="'+(y+3.5)+'" font-size="9" text-anchor="end" fill="#5b6b85">'+arD(v)+'</text>';
+  }
+  labels.forEach(function(L,i){
+    var h = vals[i]/A.top*plotH, x = padL + i*bw + bw*0.2, y = 12 + plotH - h;
+    s += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.6).toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+
+         '" fill="#0f9a4c" rx="3"/>' +
+         '<text x="'+(x+bw*0.3).toFixed(1)+'" y="'+(H-padB+16)+'" font-size="9.5" text-anchor="middle" fill="#0f1b2d">'+L+'</text>';
+  });
+  s += '<line x1="'+padL+'" y1="'+(12+plotH)+'" x2="'+(W-6)+'" y2="'+(12+plotH)+'" stroke="#0f1b2d" stroke-width="1.5"/>' +
+       '<line x1="'+padL+'" y1="12" x2="'+padL+'" y2="'+(12+plotH)+'" stroke="#0f1b2d" stroke-width="1.5"/>';
+  return '<div style="margin:6px 0"><div style="font-size:.72rem;color:#5b6b85;font-weight:700">'+(yTitle||'')+'</div>' +
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:340px">'+s+'</svg></div>';
+}
+function lineSvg(labels, vals, yTitle){
+  var W=320, H=190, padL=30, padB=34, A = axisTop(vals), s='';
+  var plotH = H - padB - 12, step = (W - padL - 16) / (labels.length - 1);
+  for (var i=0;i<=5;i++){
+    var y = 12 + plotH*(i/5), v = A.top - A.st*i;
+    s += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-6)+'" y2="'+y+'" stroke="#e1e9e4"/>' +
+         '<text x="'+(padL-4)+'" y="'+(y+3.5)+'" font-size="9" text-anchor="end" fill="#5b6b85">'+arD(v)+'</text>';
+  }
+  var pts = vals.map(function(v,i){
+    return (padL + 8 + i*step).toFixed(1) + ',' + (12 + plotH - v/A.top*plotH).toFixed(1); });
+  s += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#1e3a6e" stroke-width="2.5"/>';
+  vals.forEach(function(v,i){
+    var p = pts[i].split(',');
+    s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#c2344d"/>' +
+         '<text x="'+(padL + 8 + i*step).toFixed(1)+'" y="'+(H-padB+16)+'" font-size="9.5" text-anchor="middle" fill="#0f1b2d">'+labels[i]+'</text>';
+  });
+  s += '<line x1="'+padL+'" y1="'+(12+plotH)+'" x2="'+(W-6)+'" y2="'+(12+plotH)+'" stroke="#0f1b2d" stroke-width="1.5"/>' +
+       '<line x1="'+padL+'" y1="12" x2="'+padL+'" y2="'+(12+plotH)+'" stroke="#0f1b2d" stroke-width="1.5"/>';
+  return '<div style="margin:6px 0"><div style="font-size:.72rem;color:#5b6b85;font-weight:700">'+(yTitle||'')+'</div>' +
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:340px">'+s+'</svg></div>';
+}
+function pieSvg(parts){
+  var tot = 0, a0 = -Math.PI/2, R = 62, cx = 70, cy = 70, s = '';
+  parts.forEach(function(p){ tot += p.v; });
+  parts.forEach(function(p){
+    var a1 = a0 + p.v/tot*2*Math.PI;
+    var x0 = cx + R*Math.cos(a0), y0 = cy + R*Math.sin(a0);
+    var x1 = cx + R*Math.cos(a1), y1 = cy + R*Math.sin(a1);
+    s += '<path d="M'+cx+' '+cy+' L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+R+' '+R+' 0 '+
+      ((a1-a0) > Math.PI ? 1 : 0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+p.c+'" stroke="#fff" stroke-width="2"/>';
+    a0 = a1;
+  });
+  var leg = parts.map(function(p){
+    return '<span style="display:inline-flex;align-items:center;gap:5px;margin:2px 7px;font-size:.78rem;font-weight:800">' +
+      '<i style="width:12px;height:12px;border-radius:3px;background:'+p.c+';display:inline-block"></i>' +
+      p.n + ' ' + arD(p.v) + '</span>'; }).join('');
+  return '<div style="margin:6px 0"><svg viewBox="0 0 140 140" style="width:160px;height:160px">'+s+'</svg>' +
+    '<div style="margin-top:4px">'+leg+'</div></div>';
+}
+function ballsSvg(blue, red){
+  var s = '', n = blue + red, perRow = 5;
+  for (var i=0;i<n;i++){
+    var r = Math.floor(i/perRow), c = i % perRow;
+    s += '<circle cx="'+(20 + c*34)+'" cy="'+(20 + r*34)+'" r="13" fill="'+(i < blue ? '#2f7fd6' : '#c2344d')+'" stroke="#fff" stroke-width="2"/>';
+  }
+  var rows = Math.ceil(n/perRow);
+  return '<svg viewBox="0 0 '+(perRow*34+6)+' '+(rows*34+6)+'" style="width:100%;max-width:200px;margin:6px 0">'+s+'</svg>';
+}
+
+/* --- عرض كما في الكتاب: الصيغة الرأسية وجداول الدوال --- */
+function vert(a, b, op){
+  var A = String(a), B = String(b), w = Math.max(A.length, B.length) + 1;
+  function pad(x){ while (x.length < w) x = ' ' + x; return x; }
+  function cell(ch){
+    var d = '٠١٢٣٤٥٦٧٨٩';
+    return '<span style="display:inline-block;width:0.72em;text-align:center">' +
+      (ch === ' ' ? '' : (ch >= '0' && ch <= '9' ? d.charAt(+ch) : ch)) + '</span>';
+  }
+  function line(x, under){
+    return '<div style="' + (under ? 'border-bottom:3px solid #146b3a;padding-bottom:4px;' : '') + '">' +
+      x.split('').map(cell).join('') + '</div>';
+  }
+  return '<div style="text-align:center;margin:14px 0"><div style="display:inline-block;direction:ltr;' +
+    'font-size:32px;font-weight:800;line-height:1.35">' +
+    line(pad(A), false) + line(op + pad(B).slice(1), true) + '</div></div>';
+}
+function fnTable(ins, outs, miss, h1, h2){
+  return tbl([h1 || 'المدخل', h2 || 'المخرج'], ins.map(function(v, i){
+    return [typeof v === 'string' ? '<b>' + v + '</b>' : arD(v),
+      i === miss ? '<b>◻</b>' : arD(outs[i])];
+  }));
+}
+
+/* --- الفصل ٣: تنظيم البيانات --- */
+function g31(){
+  var H = shuffle(['القراءة','الخياطة','الرسم','السباحة']).slice(0,3);
+  var V = [rnd(3,9), rnd(2,8), rnd(1,7)];
+  var mode = rnd(0,2);
+  var t = tbl(['الهواية','الإشارات','التكرار'],
+    H.map(function(h,i){ return [h, tallySvg(V[i]), mode===0 ? '؟' : arD(V[i])]; }));
+  var head = 'سُئلت الطالبات عن هوايتهن، فنُظّمت النتائج في لوحة الإشارات الآتية:';
+  if (mode === 0){
+    var k = rnd(0,2);
+    return Q(head + t + 'ما <b>تكرار</b> «' + H[k] + '» بالأعداد؟', numOpts(V[k], 3),
+      'كل خطٍّ إشارةٌ واحدة، والخطوط الخمسة تُجمع بخطٍّ مائل.');
+  }
+  if (mode === 1)
+    return Q(head + t + 'كم طالبة شاركن في المسح كلّه؟', numOpts(V[0]+V[1]+V[2], 4), 'نجمع التكرارات كلها.');
+  var mx = Math.max.apply(null, V), nm = H[V.indexOf(mx)];
+  return Q(head + t + 'ما الهواية <b>الأكثر</b> تكراراً؟',
+    txtOpts(nm, H.filter(function(x){ return x !== nm; }).concat(['متساوية'])).slice(0,4),
+    'أكبر تكرار هو الأكثر.');
+}
+function g32(){
+  var per = rnd(7,10), tTeach = rnd(2,3), groups = rnd(5,8), total = tTeach*groups;
+  var rows = [[], []];
+  for (var i=1;i<=4;i++){ rows[0].push(arD(tTeach*i)); rows[1].push(arD(per*i)); }
+  var t = tbl(['عدد المعلمين'].concat(rows[0]), [['عدد الطلاب'].concat(rows[1])]);
+  return Q('في رحلة علمية يرافق كلَّ مجموعة من ' + arD(per) + ' طلاب ' + arD(tTeach) +
+    ' معلمين. أنشئ جدولاً وأكمله:' + t +
+    'فإذا كان عدد المعلمين ' + arD(total) + ' معلماً، فكم عدد الطلاب؟',
+    numOpts(groups*per, 12), 'استمر في الجدول بالنمط نفسه حتى تبلغ ' + arD(total) + ' معلماً.');
+}
+function g33(){
+  var d = [rnd(0,2), rnd(1,3), rnd(2,5), rnd(3,6), rnd(0,2)];
+  var deg = [6,7,8,9,10];
+  var txt = 'تمثيل بالنقاط لدرجات الطالبات: ';
+  txt += deg.map(function(g,i){ return 'الدرجة ' + arD(g) + ' عليها ' + arD(d[i]) + ' نقاط'; }).join(' ، ');
+  var t = rnd(0,1);
+  if (t === 0){
+    var mx = Math.max.apply(null, d), g2 = deg[d.indexOf(mx)];
+    return Q(txt + '<br>ما الدرجة التي حصل عليها أكبر عدد من الطالبات؟',
+      txtOpts(arD(g2), deg.filter(function(x){ return x !== g2; }).slice(0,3).map(arD)),
+      'أطول عمود من النقاط هو الأكثر.');
+  }
+  var sum = d.reduce(function(a,b){ return a+b; }, 0);
+  return Q(txt + '<br>كم عدد الطالبات في التمثيل كلّه؟', numOpts(sum, 4), 'كل نقطة تمثل طالبة واحدة.');
+}
+function g34(){
+  var L = shuffle(['الأحد','الاثنين','الثلاثاء','الأربعاء']).slice(0,4);
+  var V = shuffle([2,3,4,5,6,7,8,9]).slice(0,4);          // قيم متمايزة فلا يلتبس الأكبر
+  var g = barsSvg(L, V, 'عدد الكتب المقروءة');
+  var mode = rnd(0,2);
+  var mx = Math.max.apply(null, V), mn = Math.min.apply(null, V);
+  if (mode === 0)
+    return Q('يبيّن التمثيل بالأعمدة عدد الكتب المقروءة:' + g + 'في أيّ يوم كانت القراءة <b>الأكثر</b>؟',
+      txtOpts(L[V.indexOf(mx)], L.filter(function(x){ return x !== L[V.indexOf(mx)]; })),
+      'أطول عمود هو الأكبر.');
+  if (mode === 1)
+    return Q('يبيّن التمثيل بالأعمدة عدد الكتب المقروءة:' + g + 'ما <b>الفرق</b> بين أطول عمود وأقصره؟',
+      numOpts(mx - mn, 4), 'نطرح أصغر قيمة من أكبر قيمة.');
+  return Q('يبيّن التمثيل بالأعمدة عدد الكتب المقروءة:' + g + 'ما <b>مجموع</b> الكتب في الأيام الأربعة؟',
+    numOpts(V[0]+V[1]+V[2]+V[3], 6), 'نجمع ارتفاعات الأعمدة.');
+}
+function g35(){
+  var a = rnd(2,6), b = rnd(2,6);
+  var C = pick([
+    ['قرص فيه ' + arD(a) + ' ألوان', 'قرص آخر فيه ' + arD(b) + ' ألوان', 'ويُدار المؤشران معاً'],
+    [arD(a) + ' قمصان مختلفة', arD(b) + ' بناطيل مختلفة', 'ويُختار قميص وبنطال'],
+    ['مكعب أرقام من ' + arD(a) + ' أوجه', 'قرص من ' + arD(b) + ' أجزاء', 'ويُرمى المكعب ويُدار المؤشر'],
+    [arD(a) + ' أنواع عصير', arD(b) + ' أنواع فطائر', 'ويُختار عصير وفطيرة']
+  ]);
+  return Q('عند ' + C[0] + ' و' + C[1] + '، ' + C[2] + '.<br>كم عدد <b>النواتج الممكنة</b>؟',
+    numOpts(a*b, 5), 'نضرب عدد نواتج الأول في عدد نواتج الثاني (أو نرسم الرسم الشجري).');
+}
+function g36(){
+  var blue = rnd(0,6), red = rnd(0,6);
+  if (blue + red === 0 || blue + red > 10) return g36();
+  var ans = blue === 0 ? 'مستحيل' : (red === 0 ? 'مؤكد' : (blue === red ? 'متساوي الإمكانية'
+          : (blue > red ? 'أكثر احتمالاً' : 'أقل احتمالاً')));
+  return Q('في الصندوق الكرات الآتية، وسُحبت كرة دون النظر:' + ballsSvg(blue, red) +
+    'صِف احتمال سحب كرة <b>زرقاء</b>:',
+    txtOpts(ans, ['مؤكد','مستحيل','متساوي الإمكانية','أكثر احتمالاً','أقل احتمالاً']
+      .filter(function(x){ return x !== ans; }).slice(0,3)),
+    'مؤكد: كلها زرقاء · مستحيل: لا توجد زرقاء · متساوي: العدد نفسه.');
+}
+
+/* --- الفصل ٤: الأنماط والجبر --- */
+function g41(){
+  if (rnd(0,1)) return g43();              // العبارات تشمل إيجاد العدد المفقود
+  var a = rnd(20,90), b = rnd(20,90);
+  return Q('ادّخر مهند ' + arD(a) + ' ريالاً في الأسبوع الأول و' + arD(b) +
+    ' ريالاً في الثاني. ما <b>الجملة العددية</b> الصحيحة للمبلغ الذي ادّخره؟',
+    txtOpts(arD(a) + ' + ' + arD(b) + ' = ' + arD(a+b),
+      [arD(a) + ' − ' + arD(b) + ' = ' + arD(Math.abs(a-b)),
+       arD(a) + ' × ' + arD(b) + ' = ' + arD(a*b),
+       arD(a) + ' + ' + arD(b) + ' = ' + arD(a+b+10)]),
+    'المطلوب مجموع ما ادّخره ← جمع.');
+}
+function g42(){
+  var a = rnd(7,14), b = rnd(2,5);
+  if (a - b < 2 || a === b) return g42();
+  return Q('لدى ماجد ' + arD(a) + ' أقلام، أعطى أخاه ' + arD(b) +
+    ' أقلام. أيّ جملة عددية تمثّل ما بقي معه؟',
+    txtOpts(arD(a) + ' − ' + arD(b) + ' = ' + arD(a-b),
+      [arD(a) + ' + ' + arD(b) + ' = ' + arD(a+b),
+       arD(a) + ' × ' + arD(b) + ' = ' + arD(a*b),
+       arD(a) + ' − ' + arD(b) + ' = ' + arD(a-b+1)]),
+    'أعطى ← نقص ← طرح.');
+}
+function g43(){
+  var x = rnd(3,19), s = rnd(5,30);
+  return Q('أوجِدِ العدد المفقود:' + big('◻ + ' + arD(x) + ' = ' + arD(s + x)),
+    numOpts(s, 6), 'العدد المفقود = المجموع − العدد المعلوم.');
+}
+function g44(){
+  var k = rnd(3,9), ins = [rnd(2,4), rnd(5,6), rnd(7,8), rnd(9,11)];
+  var miss = rnd(0,3);
+  var outs = ins.map(function(v){ return v*k; });
+  return Q('اُنظر إلى الجدول، واكتشِف القاعدة، ثم أوجِدِ العدد المفقود:' +
+    fnTable(ins, outs, miss), numOpts(outs[miss], 9),
+    'القاعدة هنا: الضرب في ' + arD(k) + '. طبّقها على المدخل.');
+}
+function g45(){
+  var k = rnd(4,12), add = rnd(0,1), ins = [rnd(40,49), rnd(50,59), rnd(60,70)];
+  var outs = ins.map(function(v){ return add ? v + k : v - k; });
+  var i = rnd(0,2);
+  var all = ins.concat([ins[i] + rnd(11,19)]), ao = outs.concat([0]);
+  return Q('القاعدة: <b>' + (add ? 'أضِفْ ' : 'اطرَحْ ') + arD(k) + '</b><br>أكمِلِ الجدول:' +
+    fnTable(all, ao, 3), numOpts(add ? all[3] + k : all[3] - k, 8),
+    'نفّذ القاعدة على المدخل الأخير مباشرة.');
+}
+function g46(){
+  var start = rnd(100,200), give = rnd(30,80), spend = rnd(40,90);
+  var end = start - spend + give;
+  return Q('وفّرت هند مبلغاً، ثم أعطتها والدتها ' + arD(give) + ' ريالاً بعد أن أنفقت ' +
+    arD(spend) + ' ريالاً، فأصبح لديها ' + arD(end) + ' ريالاً. كم كان معها في البداية؟',
+    numOpts(start, 25), 'ارجع بالعكس: اطرح ما أُعطيت ثم أضف ما أُنفق.');
+}
+function g47(){
+  var k = rnd(2,9), out = rnd(3,9), mode = rnd(0,1);
+  var ins = [out, out+1, out+2, out+3], outs = ins.map(function(v){ return v*k; });
+  if (mode)
+    return Q('القاعدة: <b>الضرب في ' + arD(k) + '</b><br>إذا كان المخرج ' + arD(outs[3]) +
+      ' فما المدخل؟' + fnTable(ins.slice(0,3).concat(['◻']), outs.slice(0,3).concat([outs[3]]), -1),
+      numOpts(ins[3], 5), 'نعكس القاعدة: نقسم على ' + arD(k) + '.');
+  return Q('القاعدة: <b>القسمة على ' + arD(k) + '</b><br>أكمِلِ الجدول:' +
+    fnTable(outs, ins, 3), numOpts(ins[3], 5), 'نقسم المدخل على ' + arD(k) + '.');
+}
+
+/* --- الفصل ٥: الضرب في عدد من رقم واحد --- */
+function g51(){
+  var a = rnd(3,12), m = pick([10,100,1000]);
+  return Q('أوجِدْ ناتج الضرب:' + big(arD(a) + ' × ' + arD(m)), numOpts(a*m, Math.max(10, m)),
+    'الحقيقة الأساسية ' + arD(a) + ' × ١ ثم نضيف الأصفار.');
+}
+function g52(){
+  var daily = rnd(20,60), days = rnd(5,9), guess = pick([roundTo(daily*days, 100), roundTo(daily*days,100) + rnd(1,3)*100]);
+  var real = roundTo(daily, 10) * days;
+  var ok = Math.abs(guess - real) <= 60;
+  return Q('يوزّع تاجر ' + arD(daily) + ' صندوقاً يومياً. هل ' + arD(guess) +
+    ' صندوقاً تقدير <b>معقول</b> لما يوزّعه في ' + arD(days) + ' أيام؟',
+    txtOpts(ok ? 'نعم، معقول' : 'لا، غير معقول', [ok ? 'لا، غير معقول' : 'نعم، معقول']),
+    'قدّر: ' + arD(roundTo(daily,10)) + ' × ' + arD(days) + ' = ' + arD(real) + '.');
+}
+function g53(){
+  var a = rnd(21,89), b = rnd(3,9);
+  return Q('<b>قَدِّرْ</b> ناتج الضرب بتقريب العدد الأول إلى أقرب عشرة:' + big(arD(a) + ' × ' + arD(b)),
+    numOpts(round10(a)*b, 40), 'قرّب ' + arD(a) + ' إلى ' + arD(round10(a)) + ' ثم اضرب.');
+}
+function g54(){
+  var m = rnd(2,4), t = rnd(1, Math.floor(9/m)), o = rnd(1, Math.floor(9/m));
+  var a = t*10 + o;
+  return Q('أوجِدْ ناتج الضرب:' + vert(a, m, '×'),
+    numOpts(a*m, 12), 'اضرب الآحاد ثم العشرات.');
+}
+function g55(){
+  var a = rnd(14,98), m = rnd(3,9);
+  if ((a%10)*m < 10) return g55();
+  return Q('أوجِدْ ناتج الضرب (مع إعادة التجميع):' + vert(a, m, '×'),
+    numOpts(a*m, 20), 'اضرب الآحاد، احمل العشرات، ثم اضرب العشرات واجمع المحمول.');
+}
+function g56(){
+  var pay = rnd(300,900), months = rnd(3,6);
+  return Q('يدفع والد أيمن ' + arD(pay) + ' ريالاً شهرياً لفاتورة الكهرباء. كم سيدفع في ' +
+    arD(months) + ' أشهر؟', numOpts(pay*months, 220), 'اختر خطة الضرب: المبلغ × عدد الأشهر.');
+}
+function g57(){
+  var a = rnd(105, 989), m = rnd(2,9);
+  return Q('أوجِدْ ناتج الضرب:' + vert(a, m, '×'), numOpts(a*m, 180),
+    'اضرب الآحاد ثم العشرات ثم المئات، مع حمل ما يزيد.');
+}
+
+/* --- الفصل ٦: الضرب في عدد من رقمين --- */
+function g61(){
+  var a = rnd(3,9), b = rnd(2,9) * 10;
+  return Q('أوجِدْ ناتج الضرب:' + (rnd(0,1) ? vert(a, b, '×') : big(arD(a) + ' × ' + arD(b))), numOpts(a*b, 30),
+    arD(a) + ' × ' + arD(b/10) + ' ثم نضيف صفراً.');
+}
+function g62(){
+  var a = rnd(21,89), b = rnd(11,49);
+  return Q('<b>قَدِّرْ</b> ناتج الضرب بتقريب كِلا العددين إلى أقرب عشرة:' + big(arD(a) + ' × ' + arD(b)),
+    numOpts(round10(a)*round10(b), 300), 'قرّب ' + arD(a) + ' و' + arD(b) + ' ثم اضرب.');
+}
+function g63(){
+  var books = rnd(10,20) * 2, relig = rnd(2,4);
+  var hist = books/2, stories = books - hist - relig;
+  return Q('لدى ماهر ' + arD(books) + ' كتاباً: نصفها تاريخية و' + arD(relig) +
+    ' منها دينية، والباقي قصص. كم عدد كتب القصص؟',
+    numOpts(stories, 5), 'مثّل المسألة: النصف تاريخية، ثم اطرح الدينية.');
+}
+function g64(){
+  var a = rnd(12,49), b = rnd(12,39);
+  return Q('أوجِدْ ناتج الضرب:' + vert(a, b, '×'), numOpts(a*b, 150),
+    'اضرب في الآحاد، ثم ضع صفراً واضرب في العشرات، ثم اجمع.');
+}
+function g65(){
+  var a = rnd(105,399), b = rnd(12,29);
+  return Q('أوجِدْ ناتج الضرب:' + vert(a, b, '×'), numOpts(a*b, 900),
+    'سطران: الضرب في الآحاد ثم في العشرات، والمجموع هو الناتج.');
+}
+
+/* --- دروس زادها الكتاب الرسمي --- */
+// القواسم والمضاعفات (٥-١)
+function gFac(){
+  var mode = rnd(0,2);
+  if (mode === 0){
+    var n = pick([12,16,18,20,24,28,30,36]), d = rnd(2,9);
+    var ok = n % d === 0;
+    return Q('هل العدد ' + arD(d) + ' من <b>قواسم</b> العدد ' + arD(n) + '؟ فَسِّرْ إجابتك.',
+      txtOpts(ok ? 'نعم، يقسمه بلا باقٍ' : 'لا، يبقى باقٍ', [ok ? 'لا، يبقى باقٍ' : 'نعم، يقسمه بلا باقٍ']),
+      'القاسم يقسم العدد قسمة تامة بلا باقٍ: ' + arD(n) + ' ÷ ' + arD(d) +
+      (ok ? ' = ' + arD(n/d) : ' يبقى ' + arD(n % d)));
+  }
+  if (mode === 1){
+    var k = rnd(3,9), i = rnd(2,6);
+    return Q('ما <b>المضاعف</b> رقم ' + arD(i) + ' للعدد ' + arD(k) + '؟',
+      numOpts(k*i, k+2), 'مضاعفات العدد: ' + arD(k) + ' ، ' + arD(k*2) + ' ، ' + arD(k*3) + ' …');
+  }
+  var m = pick([6,8,9,12]);
+  var all = [];
+  for (var x = 1; x <= m; x++) if (m % x === 0) all.push(x);
+  var good = all.map(arD).join(' ، ');
+  var w = all.slice(0, all.length-1).concat([m+1]).map(arD).join(' ، ');
+  var w2 = all.slice(1).map(arD).join(' ، ');
+  var w3x = all.concat([m*2]).map(arD).join(' ، ');
+  return Q('اُكتب <b>قواسم</b> العدد ' + arD(m) + ' كلَّها:', txtOpts(good, [w, w2, w3x]),
+    'القواسم أعداد تقسم العدد بلا باقٍ، وأولها ١ وآخرها العدد نفسه.');
+}
+// التمثيل بالخطوط (٣-٤)
+function gLine(){
+  var M = ['محرم','صفر','ربيع ١','ربيع ٢'];
+  var V = shuffle([10,15,20,25,30,35,40,45,50]).slice(0,4);   // قيم متمايزة
+  var g = lineSvg(M, V, 'المبلغ المدّخر بالريال');
+  var mode = rnd(0,2);
+  if (mode === 0){
+    var mx = Math.max.apply(null, V);
+    return Q('يمثّل الخطُّ المبالغ التي ادّخرتها سارة:' + g + 'في أيّ شهر كان الادّخار <b>الأكبر</b>؟',
+      txtOpts(M[V.indexOf(mx)], M.filter(function(x){ return x !== M[V.indexOf(mx)]; })),
+      'أعلى نقطة على الخط هي الأكبر.');
+  }
+  if (mode === 1){
+    var i2 = rnd(1,3), d = V[i2] - V[i2-1];
+    return Q('يمثّل الخطُّ المبالغ التي ادّخرتها سارة:' + g + 'كم مقدار <b>التغيّر</b> بين ' +
+      M[i2-1] + ' و' + M[i2] + '؟', numOpts(Math.abs(d), 7),
+      (d >= 0 ? 'ارتفاع' : 'انخفاض') + ' مقداره الفرق بين النقطتين.');
+  }
+  return Q('يمثّل الخطُّ المبالغ التي ادّخرتها سارة:' + g + 'ما <b>مجموع</b> ما ادّخرته في الأشهر الأربعة؟',
+    numOpts(V[0]+V[1]+V[2]+V[3], 18), 'نجمع قيم النقاط كلها.');
+}
+// التمثيل بالقطاعات الدائرية (٣-٥)
+function gPie(){
+  var q = rnd(3,6)*4, half = q/2, quarter = q/4, rest = q - half - quarter;
+  var nm = shuffle(['الحليب','عصير البرتقال','عصير التفاح']);
+  var parts = [{n:nm[0], v:half, c:'#f0a92a'}, {n:nm[1], v:quarter, c:'#2f7fd6'}, {n:nm[2], v:rest, c:'#0f9a4c'}];
+  var g = pieSvg(parts);
+  var mode = rnd(0,2);
+  if (mode === 0)
+    return Q('يبيّن القطاع الدائري المشروب المفضّل لدى ' + arD(q) + ' طالباً:' + g +
+      'ما المشروب <b>الأكثر</b> تفضيلاً؟', txtOpts(nm[0], [nm[1], nm[2], 'متساوية']),
+      'أكبر قطاع هو الأكثر، وهو هنا نصف الدائرة.');
+  if (mode === 1)
+    return Q('يبيّن القطاع الدائري المشروب المفضّل لدى ' + arD(q) + ' طالباً:' + g +
+      'أيّ مشروب يمثّل <b>ربع</b> الدائرة؟', txtOpts(nm[1], [nm[0], nm[2], 'لا شيء منها']),
+      'ربع الـ' + arD(q) + ' هو ' + arD(quarter) + '.');
+  return Q('يبيّن القطاع الدائري المشروب المفضّل لدى ' + arD(q) + ' طالباً:' + g +
+    'كم عدد الطلاب الذين فضّلوا «' + nm[0] + '» و«' + nm[2] + '» معاً؟',
+    numOpts(half + rest, 4), 'نجمع القطاعين.');
+}
+// الاستدلال المنطقي (٤-٣)
+function gLogic(){
+  var P = shuffle(['أحمد','صالح','عصام','ماجد']).slice(0,3);
+  var H = shuffle(['السباحة','ركوب الخيل','الرماية']);
+  return Q('السباحة وركوب الخيل والرماية هوايات مفضّلة لـ' + P[0] + ' و' + P[1] + ' و' + P[2] +
+    '. إذا كان <b>' + P[0] + '</b> لا يحب ' + H[0] + ' ولا ' + H[1] + ' ، و<b>' + P[1] + '</b> يحب ' +
+    H[1] + ' ، فما هواية <b>' + P[0] + '</b>؟',
+    txtOpts(H[2], [H[0], H[1], 'لا يمكن تحديدها']),
+    'استبعد ما لا يحبه، فيبقى واحد — وهذا هو الاستدلال المنطقي.');
+}
+
+/* ============ المنهج ============ */
+/* الدروس وترتيبها كما في كتاب الوزارة — طبعة ١٤٤٨ هـ، الجزء الأول */
+var BOOK = [
+  { n:'القيمة المنزلية', ic:'🔢', L:[
+    {n:'القيمة المنزلية ضمن مئات الألوف',            g:g11},
+    {n:'القيمة المنزلية ضمن الملايين',               g:g12},
+    {n:'مهارة حل المسألة: استعمال الخطوات الأربع',   g:g15},
+    {n:'المقارنة بين الأعداد',                       g:g13},
+    {n:'ترتيب الأعداد',                              g:g14},
+    {n:'تقريب الأعداد',                              g:g16},
+    {n:'خطة حل المسألة: اختيار الخطة المناسبة',      g:g17}
+  ]},
+  { n:'الجمع والطرح', ic:'➕', L:[
+    {n:'الجبر: خصائص الجمع وقواعد الطرح',            g:g21},
+    {n:'تقدير المجموع والفرق',                        g:g22},
+    {n:'مهارة حل المسألة: التقدير أو الإجابة الدقيقة', g:g23},
+    {n:'الجمع',                                       g:g24},
+    {n:'الطرح',                                       g:g25},
+    {n:'الطرح مع وجود الأصفار',                       g:g26}
+  ]},
+  { n:'تنظيم البيانات وعرضها وتفسيرها', ic:'📊', L:[
+    {n:'جمع البيانات وتنظيمها',            g:g31},
+    {n:'خطة حل المسألة: إنشاء جدول',       g:g32},
+    {n:'التمثيل بالأعمدة',                 g:g34},
+    {n:'التمثيل بالخطوط',                  g:gLine},
+    {n:'التمثيل بالقطاعات الدائرية',       g:gPie},
+    {n:'الاحتمال',                         g:g36}
+  ]},
+  { n:'الأنماط والجبر', ic:'🧩', L:[
+    {n:'العبارات والجمل العددية',                 g:g41},
+    {n:'تمثيل الجمل العددية وكتابتها',            g:g42},
+    {n:'خطة حل المسألة: الاستدلال المنطقي',       g:gLogic},
+    {n:'اكتشاف قاعدة من جدول',                    g:g44},
+    {n:'جداول الدوال: جداول الجمع والطرح',        g:g45},
+    {n:'خطة حل المسألة: اختيار الخطة المناسبة',   g:g46},
+    {n:'جداول الدوال: جداول الضرب والقسمة',       g:g47}
+  ]},
+  { n:'الضرب في عدد من رقم واحد', ic:'✖️', L:[
+    {n:'القواسم والمضاعفات',                                   g:gFac},
+    {n:'الضرب في مضاعفات ١٠ ، ١٠٠ ، ١٠٠٠',                     g:g51},
+    {n:'مهارة حل المسألة: تقدير معقولية الإجابة',              g:g52},
+    {n:'تقدير نواتج الضرب',                                    g:g53},
+    {n:'ضرب عدد من رقمين في عدد من رقم واحد دون إعادة التجميع', g:g54},
+    {n:'ضرب عدد من رقمين في عدد من رقم واحد مع إعادة التجميع',  g:g55},
+    {n:'خطة حل المسألة: اختيار الخطة المناسبة',                g:g56},
+    {n:'ضرب عدد من ثلاثة أرقام في عدد من رقم واحد',             g:g57}
+  ]},
+  { n:'الضرب في عدد من رقمين', ic:'🏆', L:[
+    {n:'الضرب في مضاعفات العشرة',             g:g61},
+    {n:'تقدير نواتج الضرب',                   g:g62},
+    {n:'خطة حل المسألة: تمثيل المسألة',       g:g63},
+    {n:'ضرب عدد من رقمين في عدد من رقمين',    g:g64},
+    {n:'ضرب عدد من ثلاثة أرقام في عدد من رقمين', g:g65}
+  ]}
+];
+var PER_MATCH = 10, FINAL_N = 15;
+// المباراة النهائية في كل فصل: تجمع اختبار منتصف الفصل واختبار الفصل والاختبار التراكمي
+BOOK.forEach(function(ch, ci){
+  ch.L.push({ n:'المباراة النهائية: اختبار الفصل' + (ci ? ' والتراكمي' : ''), final:true });
+});
+function lessonN(ci, li){ return BOOK[ci].L[li].final ? FINAL_N : PER_MATCH; }
+function passMark(n){ return Math.ceil(n * 0.6); }
+
+/* ============ الحفظ ============ */
+var KEY = 'hddaf_math4_v1';
+var S = load();
+function load(){
+  try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch(e){}
+  return { best:{}, goals:0, snd:1 };
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+var MKEY = KEY + '_live';
+function saveMatch(){
+  if (!M) return;
+  try {
+    localStorage.setItem(MKEY, JSON.stringify({
+      c: view.c, l: view.l,
+      i: M.locked ? M.i + 1 : M.i,        // الكرة التي يُستأنف منها
+      score: M.score, marks: M.marks, streak: M.locked ? M.streak : M.streak,
+      n: M.n, qs: M.qs
+    }));
+  } catch(e){}
+}
+function liveMatch(){
+  try {
+    var d = JSON.parse(localStorage.getItem(MKEY) || 'null');
+    if (d && d.qs && d.i < d.n) return d;
+  } catch(e){}
+  return null;
+}
+function clearMatch(){ try { localStorage.removeItem(MKEY); } catch(e){} }
+function resumeMatch(d){
+  view.c = d.c; view.l = d.l;
+  M = { qs:d.qs, i:d.i, score:d.score, marks:d.marks || [], locked:false, n:d.n, streak:d.streak || 0 };
+  view.s = 'match'; render();
+}
+function keepBest(){                        // يحفظ أفضل نتيجة فور كل هدف، فلا يضيع التقدّم بالخروج
+  var key = view.c + '-' + view.l;
+  if (M && M.score > (S.best[key] || 0)){ S.best[key] = M.score; save(); }
+}
+function bestOf(c, l){ return S.best[c + '-' + l] || 0; }
+function starsOf(sc, n){
+  n = n || PER_MATCH;
+  return sc >= n ? 3 : (sc >= Math.ceil(n*0.8) ? 2 : (sc >= passMark(n) ? 1 : 0));
+}
+function pctOf(c, l){ var n = lessonN(c, l); return Math.round(bestOf(c, l) / n * 100); }
+function chPct(c){
+  var t = 0; BOOK[c].L.forEach(function(_, li){ t += pctOf(c, li); });
+  return Math.round(t / BOOK[c].L.length);
+}
+function allPct(){
+  var t = 0, n = 0;
+  BOOK.forEach(function(ch, ci){ ch.L.forEach(function(_, li){ t += pctOf(ci, li); n++; }); });
+  return Math.round(t / n);
+}
+function pctBar(v){
+  var col = v >= 80 ? 'var(--grass)' : (v >= 60 ? '#f0a92a' : '#c0392b');
+  return '<span class="pbar"><i style="width:' + Math.max(2, v) + '%;background:' + col + '"></i></span>';
+}
+function pctTxt(v){ return '<b style="color:' + (v >= 80 ? 'var(--grass)' : (v >= 60 ? '#b8860b' : '#c0392b')) +
+  '">' + arD(v) + ' من ١٠٠</b>'; }
+function backRow(go, txt){
+  return '<div class="brow"><button class="back" data-go="' + go + '">‹ ' + txt + '</button>' +
+         '<button class="back" data-go="home">🏠 الرئيسية</button></div>';
+}
+function starTxt(n){ return '★★★☆☆☆'.slice(3 - n, 6 - n); }
+
+/* ============ الأصوات والتحفيز ============ */
+var AC = null;
+function actx(){
+  if (AC) return AC;
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; }
+  return AC;
+}
+function soundOn(){ return S.snd !== 0; }
+// تصفيق: دفعات ضجيج قصيرة مرشَّحة، تشبه التصفيق الحقيقي
+function clapBurst(ctx, t, gain){
+  var n = Math.floor(ctx.sampleRate * 0.06);
+  var buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = (Math.random()*2 - 1) * Math.pow(1 - i/n, 3);
+  var src = ctx.createBufferSource(); src.buffer = buf;
+  var bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.value = 1400 + Math.random()*900; bp.Q.value = 0.9;
+  var g = ctx.createGain(); g.gain.value = gain;
+  src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+  src.start(t);
+}
+function beep(ctx, t, f1, f2, dur, type, vol){
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f1, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function sndOk(){
+  if (!soundOn()) return;
+  var ctx = actx(); if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume();
+  var t = ctx.currentTime;
+  beep(ctx, t,        660, 990, 0.14, 'triangle', 0.2);   // نغمة الهدف
+  beep(ctx, t + 0.13, 990, 1320, 0.18, 'triangle', 0.18);
+  for (var i = 0; i < 16; i++)                             // تصفيق
+    clapBurst(ctx, t + 0.22 + Math.random()*0.75, 0.10 + Math.random()*0.1);
+}
+function sndNo(){
+  if (!soundOn()) return;
+  var ctx = actx(); if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume();
+  var t = ctx.currentTime;
+  beep(ctx, t,       300, 150, 0.22, 'square', 0.14);      // قاق
+  beep(ctx, t + 0.2, 200, 110, 0.26, 'square', 0.12);
+}
+var PRAISE = ['أحسنتَ يا بطل! ⚽','بارك الله فيك 👏','أحسنتَ يا مبدع 🌟','ما شاء الله، هدفٌ جميل 🎯',
+  'رائع! أنتَ تتقدّم 🚀','ممتاز يا نجم ✨','هدفٌ في الزاوية 💚','أنتَ هدّاف حقيقي 🏆'];
+var STREAK = ['🔥 ثلاثة أهدافٍ متتالية!','🔥 أربعة على التوالي، لا يُوقفك أحد!','🔥 خمسةٌ متتالية، مستوى البطولة!'];
+var CHEER = ['لا بأس، الكرة القادمة لك 💪','قريب! ركّز معي','الخطأ طريق الإتقان، واصِلْ','ثبّتْ قدمك وأعد التصويب'];
+function praise(){
+  var p = PRAISE[rnd(0, PRAISE.length-1)];
+  if (M.streak >= 3) p += ' · ' + STREAK[Math.min(M.streak - 3, STREAK.length - 1)];
+  return p;
+}
+
+/* ============ الشاشات ============ */
+var view = { s:'home', c:0, l:0 }, M = null;
+
+function render(){
+  if (view.s !== 'match') stopTimer();
+  $('totGoals').textContent = arD(S.goals || 0);
+  if (view.s === 'home') return home();
+  if (view.s === 'chapter') return chapter();
+  if (view.s === 'match') return match();
+  if (view.s === 'result') return result();
+  if (view.s === 'settings') return settings();
+  if (view.s === 'lesson') return lesson();
+  if (view.s === 'scores') return scores();
+}
+
+function home(){
+  var done = 0, tot = 0;
+  BOOK.forEach(function(ch, ci){ ch.L.forEach(function(_, li){ tot++; if (bestOf(ci,li) >= passMark(lessonN(ci,li))) done++; }); });
+  var live = liveMatch();
+  $('app').innerHTML =
+    (live ? '<div class="card" style="border-color:var(--grass)">' +
+      '<div class="ttl">تابِعْ ما بدأتَه</div>' +
+      '<div class="sub">' + esc(BOOK[live.c].L[live.l].n) + ' — الفصل ' + arD(live.c+1) +
+      ' · توقّفتَ عند الكرة ' + arD(live.i + 1) + ' من ' + arD(live.n) + '</div>' +
+      '<button class="btn" id="homeResume">تابِع المباراة ▶</button></div>' : '') +
+    '<div class="card"><div class="ttl">المواسم الستة</div>' +
+      '<div class="sub">كل فصل موسم، وكل درس مباراة من ' + arD(PER_MATCH) +
+      ' كرات، وتُختم بمباراة نهائية من ' + arD(FINAL_N) + ' كرة تجمع اختبار منتصف الفصل واختبار الفصل والتراكمي.</div>' +
+      '<div class="sub" style="margin-top:6px;font-weight:800;color:var(--grass)">أنهيتَ ' +
+      arD(done) + ' من ' + arD(tot) + ' مباراة</div>' +
+      '<div class="sub" style="margin-top:8px">نتيجتك العامة: ' + pctTxt(allPct()) + '</div>' +
+      pctBar(allPct()) +
+      '<button class="btn alt" data-go="scores">📊 نتائجي في كل فصل ودرس</button></div>' +
+    '<div class="grid">' + BOOK.map(function(ch, ci){
+      var d = 0; ch.L.forEach(function(_, li){ if (bestOf(ci,li) >= passMark(lessonN(ci,li))) d++; });
+      var pct = Math.round(d / ch.L.length * 100);
+      return '<button class="ch" data-ch="' + ci + '">' +
+        '<span class="ic">' + ch.ic + '</span>' +
+        '<span class="nm">الفصل ' + arD(ci+1) + '<br>' + esc(ch.n) + '</span>' +
+        '<span class="mt">' + arD(d) + ' من ' + arD(ch.L.length) + ' مباراة · نتيجتك ' +
+        arD(chPct(ci)) + ' من ١٠٠</span>' +
+        '<span class="bar"><i style="width:' + Math.max(3, pct) + '%"></i></span></button>';
+    }).join('') + '</div>';
+  if ($('homeResume')) $('homeResume').onclick = function(){ resumeMatch(liveMatch()); };
+}
+
+function chapter(){
+  var ch = BOOK[view.c];
+  $('app').innerHTML =
+    '<button class="back" data-go="home">‹ رجوع للمواسم</button>' +
+    '<div class="card"><div class="ttl">' + ch.ic + ' الفصل ' + arD(view.c+1) + ' — ' + esc(ch.n) + '</div>' +
+      '<div class="sub">اختر مباراة. الأسئلة تتغيّر في كل مرة، فالتكرار لا يحفظ الإجابة.</div>' +
+      '<div class="sub" style="margin-top:8px">نتيجتك في هذا الفصل: ' + pctTxt(chPct(view.c)) + '</div>' +
+      pctBar(chPct(view.c)) + '</div>' +
+    '<div style="margin-top:14px">' + ch.L.map(function(L, li){
+      var b = bestOf(view.c, li), nn = lessonN(view.c, li), st = starsOf(b, nn);
+      return '<button class="lesson" data-ls="' + li + '">' +
+        '<span class="no">' + arD(li+1) + '</span>' +
+        '<span class="nm">' + esc(L.n) +
+        '<br><span style="font-weight:700;font-size:.74rem;color:var(--muted)">' +
+        (b ? 'نتيجتك ' + arD(pctOf(view.c, li)) + ' من ١٠٠ · ' + arD(b) + ' أهداف من ' + arD(nn)
+           : 'لم تلعبها بعد — ٠ من ١٠٠') + '</span></span>' +
+        '<span class="stars" style="color:' + (st ? 'var(--gold)' : '#cfd8d3') + '">' + starTxt(st) + '</span></button>';
+    }).join('') + '</div>';
+}
+
+function newMatch(){
+  var L = BOOK[view.c].L[view.l], n = lessonN(view.c, view.l), gens = [];
+  if (L.final){
+    var own = BOOK[view.c].L.filter(function(x){ return !x.final; }).map(function(x){ return x.g; });
+    var prev = [];
+    for (var c = 0; c < view.c; c++)
+      BOOK[c].L.forEach(function(x){ if (!x.final) prev.push(x.g); });
+    var ownN = prev.length ? Math.ceil(n * 2 / 3) : n;      // ثلثان من الفصل، والثلث تراكمي
+    shuffle(own); shuffle(prev);
+    for (var i = 0; i < ownN; i++) gens.push(own[i % own.length]);
+    for (var j = 0; gens.length < n; j++) gens.push(prev[j % prev.length]);
+    shuffle(gens);
+  } else {
+    for (var k = 0; k < n; k++) gens.push(L.g);
+  }
+  var qs = [], seen = {};
+  gens.forEach(function(g){
+    for (var t = 0; t < 12; t++){
+      var q = g();
+      if (!seen[q.q]){ seen[q.q] = 1; qs.push(q); return; }
+    }
+    qs.push(g());
+  });
+  clearMatch();
+  M = { qs:qs, i:0, score:0, marks:[], locked:false, n:qs.length, streak:0 };
+}
+
+/* ثلاث دقائق لكل سؤال */
+var QSEC = 180, timer = null;
+function mmss(sec){
+  sec = Math.max(0, sec);
+  var m = Math.floor(sec / 60), r = sec % 60;
+  return arD(m) + ':' + arD(r < 10 ? '0' + r : r);
+}
+function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+function startTimer(){
+  stopTimer();
+  var left = QSEC;
+  timer = setInterval(function(){
+    left--;
+    var s = $('tsec'), b = $('tbar'), w = $('tmrow');
+    if (!s || !b){ stopTimer(); return; }
+    s.textContent = mmss(left);
+    b.style.width = Math.max(0, left / QSEC * 100) + '%';
+    if (w) w.className = 'tm' + (left <= 30 ? ' warn' : '');
+    if (left <= 0){ stopTimer(); timeUp(); }
+  }, 1000);
+}
+function nextBall(){
+  if (M.i + 1 < M.n){ M.i++; M.locked = false; saveMatch(); match(); }
+  else { clearMatch(); view.s = 'result'; render(); }
+}
+function reveal(head, cls){
+  var q = M.qs[M.i];
+  var btns = document.querySelectorAll('#opts .opt');
+  Array.prototype.forEach.call(btns, function(b, i){
+    b.className = 'opt' + (q.opts[i].ok ? ' ok' : (b.dataset.chosen ? ' no' : ' dim'));
+  });
+  $('fb').innerHTML = '<div class="fb ' + cls + '">' + head +
+    (q.tip ? '<div class="tip">' + q.tip + '</div>' : '') + '</div>' +
+    '<button class="btn" id="next">' + (M.i + 1 < M.n ? 'الكرة التالية ›' : 'نهاية المباراة 🏁') + '</button>';
+  $('next').onclick = nextBall;
+}
+function timeUp(){
+  if (M.locked) return;
+  M.locked = true;
+  M.streak = 0;
+  sndNo();
+  M.marks[M.i] = 0;
+  saveMatch();
+  var right = M.qs[M.i].opts.filter(function(o){ return o.ok; })[0].t;
+  reveal('⏱️ انتهى الوقت — الإجابة الصحيحة: <b>' + right + '</b>', 'no');
+}
+
+function match(){
+  var q = M.qs[M.i];
+  var long = q.opts.some(function(o){ return String(o.t).replace(/<[^>]+>/g,'').length > 16; });
+  $('app').innerHTML =
+    backRow('chapter', 'إنهاء المباراة') +
+    '<div class="card">' +
+      '<div class="q-head"><span>' + esc(BOOK[view.c].L[view.l].n) + '</span>' +
+        '<span>الكرة ' + arD(M.i+1) + ' من ' + arD(M.n) + ' · أهداف ' + arD(M.score) + '</span></div>' +
+      '<div class="pitch">' + M.qs.map(function(_, i){
+        var c = M.marks[i] === 1 ? ' ok' : (M.marks[i] === 0 ? ' no' : '');
+        return '<i class="' + c.trim() + '"></i>'; }).join('') + '</div>' +
+      '<div class="tm" id="tmrow"><span>⏱️ <span id="tsec">' + mmss(QSEC) + '</span></span>' +
+        '<span class="trail"><i id="tbar"></i></span></div>' +
+      '<div class="qbox">' + q.q + '</div>' +
+      '<div class="opts' + (long ? ' one' : '') + '" id="opts">' + q.opts.map(function(o, k){
+        return '<button class="opt" data-op="' + k + '">' + o.t + '</button>'; }).join('') + '</div>' +
+      '<div id="fb"></div>' +
+    '</div>';
+  startTimer();
+}
+
+function answer(k){
+  if (M.locked) return;
+  M.locked = true;
+  stopTimer();
+  var q = M.qs[M.i], ok = q.opts[k].ok;
+  M.marks[M.i] = ok ? 1 : 0;
+  if (ok){ M.score++; M.streak = (M.streak || 0) + 1; S.goals = (S.goals || 0) + 1; save(); sndOk(); }
+  else { M.streak = 0; sndNo(); }
+  keepBest(); saveMatch();
+  var btns = document.querySelectorAll('#opts .opt');
+  if (btns[k]) btns[k].dataset.chosen = '1';
+  var right = q.opts.filter(function(o){ return o.ok; })[0].t;
+  reveal(ok ? '⚽ هدف! ' + praise()
+            : '❌ ضاعت الكرة — الإجابة الصحيحة: <b>' + right + '</b><div class="tip">' +
+              CHEER[rnd(0, CHEER.length-1)] + '</div>',
+         ok ? 'ok' : 'no');
+  $('totGoals').textContent = arD(S.goals || 0);
+}
+
+function result(){
+  var st = starsOf(M.score, M.n), key = view.c + '-' + view.l;
+  if (M.score > (S.best[key] || 0)){ S.best[key] = M.score; save(); }
+  if (st >= 2) sndOk();
+  var msg = M.score === M.n ? 'مباراة كاملة! لم تُضِع كرة واحدة. أحسنتَ يا بطل 🏆'
+          : (M.score >= Math.ceil(M.n*0.8) ? 'مباراة قوية — بقيت خطوة على الكمال.'
+          : (M.score >= passMark(M.n) ? 'فزتَ بالمباراة، وأمامك ما تحسّنه.'
+          : 'خسارة هذه المرة. أعد المباراة وستتحسّن — الأسئلة تتغيّر.'));
+  var last = view.l + 1 >= BOOK[view.c].L.length;
+  $('app').innerHTML =
+    backRow('chapter', 'رجوع إلى مباريات الفصل') +
+    '<div class="card res">' +
+      '<div class="sc">' + arD(M.score) + ' <span style="font-size:1rem;color:var(--muted)">/ ' + arD(M.n) + '</span></div>' +
+      '<div class="st" style="color:' + (st ? 'var(--gold)' : '#cfd8d3') + '">' + starTxt(st) + '</div>' +
+      '<div class="sub" style="font-weight:800">' + msg + '</div>' +
+      '<div class="sub">نتيجة هذه المباراة: ' + pctTxt(Math.round(M.score / M.n * 100)) +
+      ' · أفضل نتيجة لك في الدرس: ' + pctTxt(pctOf(view.c, view.l)) + '</div>' +
+      '<div class="tip">' + esc(BOOK[view.c].L[view.l].n) + '</div>' +
+      '<button class="btn" id="again">أعد المباراة ↺</button>' +
+      (last ? '' : '<button class="btn alt" id="nextL">المباراة التالية ›</button>') +
+      '<button class="btn alt" id="toCh">قائمة مباريات الفصل</button>' +
+    '</div>';
+  $('again').onclick = function(){ newMatch(); view.s = 'match'; render(); };
+  $('toCh').onclick = function(){ view.s = 'chapter'; render(); };
+  if (!last) $('nextL').onclick = function(){ view.l++; view.s = 'lesson'; render(); };
+}
+
+function settings(){
+  var done = 0, tot = 0;
+  BOOK.forEach(function(ch, ci){ ch.L.forEach(function(_, li){ tot++; if (bestOf(ci,li) >= passMark(lessonN(ci,li))) done++; }); });
+  $('app').innerHTML =
+    backRow(view.from || 'home', 'رجوع إلى الصفحة السابقة') +
+    '<div class="card"><div class="ttl">⚙️ الإعدادات</div>' +
+      '<div class="sub">أهدافك: <b>' + arD(S.goals || 0) + '</b> · المباريات التي أنهيتها: <b>' +
+      arD(done) + ' من ' + arD(tot) + '</b></div></div>' +
+    '<div class="card"><div class="ttl">🔊 الصوت</div>' +
+      '<div class="sub">تصفيقٌ عند الإجابة الصحيحة، وصوت تنبيهٍ عند الخطأ.</div>' +
+      '<button class="btn alt" id="sndT">' + (soundOn() ? 'الصوت: مفعَّل — اضغط للإيقاف 🔊' : 'الصوت: متوقّف — اضغط للتشغيل 🔇') + '</button></div>' +
+    '<div class="card"><div class="ttl">التصفير والبدء من جديد</div>' +
+      '<div class="sub">يمسح النجوم وأفضل النتائج وعدد الأهداف، وتبدأ المواسم الستة من أولها. ' +
+      'لا يمكن التراجع بعد التأكيد.</div>' +
+      '<button class="btn alt" id="rst">تصفير الكل والبدء من جديد ↺</button>' +
+      '<div id="rstbox"></div></div>';
+  $('sndT').onclick = function(){ S.snd = soundOn() ? 0 : 1; save(); if (soundOn()) sndOk(); render(); };
+  $('rst').onclick = function(){
+    $('rstbox').innerHTML =
+      '<div class="sub" style="margin-top:12px;font-weight:800;color:#c0392b">هل أنت متأكد؟ سيُمسح كل تقدّمك.</div>' +
+      '<button class="btn" id="rstYes">نعم، صفِّر وابدأ من جديد</button>' +
+      '<button class="btn alt" id="rstNo">لا، تراجع</button>';
+    $('rstNo').onclick = function(){ $('rstbox').innerHTML = ''; };
+    $('rstYes').onclick = function(){
+      S = { best:{}, goals:0, snd:S.snd };
+      try { localStorage.removeItem(KEY); } catch(e){}
+      save();
+      M = null; view = { s:'home', c:0, l:0 };
+      render();
+    };
+  };
+}
+
+/* ============ قبل المباراة: تشويقة الدرس + فكرته ============ */
+var IEN = 'https://www.youtube.com/@ien4edu';
+// بحث مقيَّد بالمدّة: أقل من ٤ دقائق، وبكلمة «تشويقة» فلا تظهر الدروس الطويلة
+function tashweeq(name){
+  return 'https://www.youtube.com/results?search_query=' +
+    encodeURIComponent('تشويقة ' + name + ' رابع ابتدائي') + '&sp=EgIYAQ%3D%3D';
+}
+function pvTable(n){
+  var NM = ['الآحاد','العشرات','المئات','آحاد الألوف','عشرات الألوف','مئات الألوف',
+            'آحاد الملايين','عشرات الملايين','مئات الملايين'];
+  var S = String(n), head = [], row = [];
+  for (var i = 0; i < S.length; i++){ head.push(NM[S.length-1-i]); row.push(arD(S.charAt(i))); }
+  return tbl(head, [row]);
+}
+var IDEA = {
+'0-0': 'لكلِّ رقمٍ في العدد <b>منزلة</b>، وقيمته تتغيّر بتغيّر منزلته. والأعداد تُقرأ دورات: دورة الواحدات ثم دورة الألوف.' + pvTable(236504) + 'قيمة الرقم ٣ هنا ٣٠٠٠٠ لأنه في <b>عشرات الألوف</b>. وللعدد ثلاث صيغ: القياسية ٢٣٦٥٠٤ ، والتحليلية ٢٠٠٠٠٠ + ٣٠٠٠٠ + ٦٠٠٠ + ٥٠٠ + ٤ ، واللفظية: مئتان وستة وثلاثون ألفاً وخمس مئة وأربعة.',
+'0-1': 'بعد دورة الألوف تأتي <b>دورة الملايين</b>: آحاد الملايين ثم عشراتها ثم مئاتها.' + pvTable(45378201) + 'الرقم ٥ في آحاد الملايين فقيمته ٥٠٠٠٠٠٠ ، والرقم ٤ في عشرات الملايين فقيمته ٤٠٠٠٠٠٠٠.',
+'0-2': 'الخطوات الأربع لحل أي مسألة: <b>أفهم</b> ماذا أعطتني المسألة وماذا تطلب · <b>أخطط</b> أي عملية أستعمل · <b>أحل</b> · <b>أتحقق</b> هل الإجابة معقولة.',
+'0-3': 'للمقارنة نبدأ من <b>أكبر منزلة</b> ونقارن منزلة بمنزلة، وأوّل منزلة تختلف تحسم المقارنة.' + big('<span dir="ltr">٥٢٣٤٠ &gt; ٥٢٢٩٩</span>') + 'فتحة الإشارة تتّجه دائماً إلى العدد الأكبر.',
+'0-4': 'الترتيب مقارنةٌ متكرّرة: نقارن الأعداد مثنى مثنى ثم نصفّها تصاعدياً (من الأصغر إلى الأكبر) أو تنازلياً. وعلى خط الأعداد: ما كان إلى اليمين أكبر.',
+'0-5': 'التقريب: ننظر إلى الرقم الذي <b>على يمين</b> منزلة التقريب؛ إن كان ٥ فأكثر زدنا واحداً على منزلة التقريب، وإن كان أقل تركناها، ثم نجعل ما بعدها أصفاراً.' + big('٤٧٦٣ ← أقرب مئة ← ٤٨٠٠'),
+'0-6': 'ليست كل مسألة تُحلّ بالطريقة نفسها: بعضها جدول، وبعضها تخمين وتحقّق، وبعضها رسم أو عمل نمط. اقرأ المسألة أولاً ثم اختر الخطة.',
+'1-0': 'خصائص الجمع: <b>الإبدالية</b> ٤+٧ = ٧+٤ · <b>التجميعية</b> (٢+٣)+٥ = ٢+(٣+٥) · <b>المحايد</b> ٩+٠ = ٩. وفي الطرح: أ − ٠ = أ ، وأ − أ = ٠.',
+'1-1': 'التقدير: نُقرّب العددين ثم نجمع أو نطرح، فنعرف هل الناتج معقول قبل الحل الدقيق.' + big('٣١٢ + ٤٨٩ ≈ ٣٠٠ + ٥٠٠ = ٨٠٠'),
+'1-2': 'كلمة «تقريباً» أو «حوالي» تعني أن التقدير يكفي. أما الفلوس والأعداد الدقيقة فتحتاج إجابة دقيقة.',
+'1-3': 'نجمع من <b>اليمين</b>: الآحاد ثم العشرات ثم المئات، وإذا تجاوز المجموع ٩ نعيد التجميع (نحمل واحداً إلى المنزلة التالية).' + vert(4765, 2838, '+'),
+'1-4': 'نطرح من اليمين، وإذا كان الرقم الأعلى أصغر <b>استلفنا</b> واحداً من المنزلة التي على يساره.' + vert(7312, 2648, '−'),
+'1-5': 'إذا كان في المنزلة صفر فلا نستطيع الاستلاف منها مباشرة، فنستلف من المنزلة التي تليها، فيصير الصفر ٩ ويستمرّ الاستلاف.' + vert(6000, 2487, '−'),
+'2-0': 'نجمع البيانات بالسؤال، وننظّمها في <b>جدول إشارات</b>: كل إشارة طالب واحد، والخمسة خطٌّ مائل على أربعة.' +
+  tbl(['الهواية','الإشارات','التكرار'], [['القراءة', tallySvg(7), 'سبعة'], ['الرسم', tallySvg(4), 'أربعة']]),
+'2-1': 'إنشاء جدول خطةٌ لحل المسألة: نرتّب فيه ما نعرفه ونكمله بالنمط حتى نصل إلى المطلوب.' +
+  tbl(['عدد المعلمين','٢','٤','٦','٨'], [['عدد الطلاب','٨','١٦','٢٤','٣٢']]),
+'2-2': 'التمثيل بالأعمدة يقارن بين الفئات: المحور الرأسي للعدد، والأفقي للفئات، وأطول عمود هو الأكبر.' +
+  barsSvg(['الأحد','الاثنين','الثلاثاء'], [4, 7, 5], 'عدد الكتب'),
+'2-3': 'التمثيل بالخطوط يبيّن <b>التغيّر مع الزمن</b>: صعود الخط زيادة، ونزوله نقص.' +
+  lineSvg(['محرم','صفر','ربيع ١'], [20, 35, 25], 'الريالات'),
+'2-4': 'القطاع الدائري يبيّن أجزاء الكلّ: نصف الدائرة نصف العدد، وربعها ربعه.' +
+  pieSvg([{n:'الحليب', v:6, c:'#f0a92a'}, {n:'العصير', v:3, c:'#2f7fd6'}, {n:'الماء', v:3, c:'#0f9a4c'}]),
+'2-5': 'وصف الاحتمال: <b>مؤكد</b> لا بدّ أن يقع · <b>مستحيل</b> لا يقع أبداً · <b>متساوي الإمكانية</b> الفرص متساوية · وإلا فهو أكثر أو أقل احتمالاً.' + ballsSvg(5, 2),
+'3-0': '<b>العبارة العددية</b> عملية بلا مساوٍ مثل ٧ + ٥ ، و<b>الجملة العددية</b> فيها إشارة يساوي مثل ٧ + ٥ = ١٢.',
+'3-1': 'نحوّل كلام المسألة إلى جملة عددية: «أعطى» و«أنفق» و«باع» طرح، و«اشترى معاً» و«أضاف» جمع، والمجهول نضع مكانه ◻.',
+'3-2': 'الاستدلال المنطقي: نستبعد ما لا يمكن حتى يبقى الصحيح وحده.',
+'3-3': 'في الجدول علاقة ثابتة بين المدخل والمخرج اسمها <b>القاعدة</b>: جرّبها على كل صف، فإن صحّت في الجميع فهي القاعدة.' +
+  fnTable([2, 3, 4, 5], [8, 12, 16, 20], 3),
+'3-4': 'جدول الدالة: نطبّق القاعدة على كل مدخل لنحصل على مخرجه.' + fnTable([40, 45, 50], [52, 57, 62], -1) + 'القاعدة هنا: أضِفْ ١٢.',
+'3-5': 'قبل الحل اسأل: جدول؟ نمط؟ رسم؟ عمل عكسي؟ المسألة التي تعطيك النهاية وتطلب البداية تُحلّ بالعمل العكسي.',
+'3-6': 'القاعدة قد تكون ضرباً أو قسمة، وعكسها يعيدك من المخرج إلى المدخل: إن كانت «اضرب في ٤» فالعكس «اقسم على ٤».' + fnTable([3, 4, 5], [12, 16, 20], -1),
+'4-0': '<b>قاسم</b> العدد يقسمه بلا باقٍ، و<b>مضاعفاته</b> نواتج ضربه في ١، ٢، ٣ ...' + big('قواسم ١٢: ١، ٢، ٣، ٤، ٦، ١٢') + 'مضاعفات ٤: ٤، ٨، ١٢، ١٦ ...',
+'4-1': 'عند الضرب في ١٠ أو ١٠٠ أو ١٠٠٠ نضرب الرقمين ثم نضيف الأصفار كلها.' + big('٧ × ٣٠٠ = ٢١ ثم صفران = ٢١٠٠'),
+'4-2': 'تقدير المعقولية: قدّر الناتج أولاً، فإن بعُدت إجابتك عن التقدير ففيها خطأ.',
+'4-3': 'نقرّب أحد العددين أو كليهما إلى أقرب عشرة ثم نضرب.' + big('٣٨ × ٦ ≈ ٤٠ × ٦ = ٢٤٠'),
+'4-4': 'نضرب الآحاد ثم العشرات، ولا إعادة تجميع هنا لأن كل ناتج أقل من ١٠.' + vert(32, 3, '×'),
+'4-5': 'إذا تجاوز ناتج الآحاد ٩ حملنا العشرات وأضفناها إلى ناتج العشرات.' + vert(47, 6, '×'),
+'4-6': 'اختر الخطة المناسبة: بعض المسائل ضرب، وبعضها جمع متكرّر، وبعضها رسم أو جدول.',
+'4-7': 'الضرب يبدأ من الآحاد ثم العشرات ثم المئات، مع حمل ما يزيد في كل خطوة.' + vert(324, 7, '×'),
+'5-0': 'عند الضرب في مضاعفات العشرة نضرب ثم نضيف صفراً عن كل عشرة.' + big('٤٠ × ٣٠ = ١٢ ثم صفران = ١٢٠٠'),
+'5-1': 'التقدير بتقريب العددين إلى أقرب عشرة يعطيك ناتجاً قريباً تتحقّق به من إجابتك.' + big('٢٣ × ٤٨ ≈ ٢٠ × ٥٠ = ١٠٠٠'),
+'5-2': 'تمثيل المسألة برسم أو نموذج يوضّح المطلوب قبل الحساب.',
+'5-3': 'نضرب في الآحاد أولاً، ثم في العشرات وننقل ناتجها منزلة إلى اليسار، ثم نجمع الناتجين.' + vert(46, 23, '×'),
+'5-4': 'الطريقة نفسها مع ثلاثة أرقام: ناتج الآحاد، ثم ناتج العشرات مزاحاً منزلة، ثم الجمع.' + vert(312, 24, '×')
+};
+function ideaOf(c, l){
+  var L = BOOK[c].L[l];
+  if (L.final)
+    return 'مراجعة الفصل كلّه قبل المباراة النهائية. دروس الفصل:<br>• ' +
+      BOOK[c].L.filter(function(x){ return !x.final; }).map(function(x){ return esc(x.n); }).join('<br>• ');
+  return IDEA[c + '-' + l] || '';
+}
+
+function lesson(){
+  var L = BOOK[view.c].L[view.l], n = lessonN(view.c, view.l);
+  var nm = L.final ? ('مراجعة الفصل ' + arD(view.c+1) + ' — ' + BOOK[view.c].n) : L.n;
+  var q = L.final ? BOOK[view.c].n : L.n.replace(/^(خطة حل المسألة|مهارة حل المسألة)\s*:\s*/, '');
+  $('app').innerHTML =
+    backRow('chapter', 'رجوع إلى مباريات الفصل') +
+    '<div class="card"><div class="ttl">' + BOOK[view.c].ic + ' ' + esc(nm) + '</div>' +
+      '<div class="sub" style="margin-bottom:6px">نتيجتك الحالية في هذا الدرس: ' + pctTxt(pctOf(view.c, view.l)) + '</div>' +
+      '<div class="sub">شاهد التشويقة أولاً (أقل من ٤ دقائق)، ثم ابدأ المباراة: ' +
+      arD(n) + ' كرات، لكل كرة ٣ دقائق.</div>' +
+      '<a class="btn vid" href="' + tashweeq(q) + '" target="_blank" rel="noopener">▶ شاهد تشويقة الدرس في «عين»</a>' +
+      '<a class="btn alt" href="' + IEN + '" target="_blank" rel="noopener">قناة عين على يوتيوب</a></div>' +
+    (ideaOf(view.c, view.l) ? '<div class="card"><div class="ttl">فكرة الدرس</div>' +
+      '<div class="idea">' + ideaOf(view.c, view.l) + '</div></div>' : '') +
+    (function(){
+      var d = liveMatch();
+      if (d && d.c === view.c && d.l === view.l)
+        return '<div class="card" style="border-color:var(--grass)"><div class="ttl">لديك مباراة لم تُكمِلها</div>' +
+          '<div class="sub">توقّفتَ عند الكرة ' + arD(d.i + 1) + ' من ' + arD(d.n) +
+          ' وأحرزتَ ' + arD(d.score) + ' أهداف. تابِعْ من حيث وقفت.</div>' +
+          '<button class="btn" id="goResume">تابِع من الكرة ' + arD(d.i + 1) + ' ▶</button>' +
+          '<button class="btn alt" id="goMatch">ابدأ مباراة جديدة ⚽</button></div>';
+      return '<button class="btn" id="goMatch">ابدأ المباراة ⚽</button>';
+    })();
+  if ($('goResume')) $('goResume').onclick = function(){ resumeMatch(liveMatch()); };
+  $('goMatch').onclick = function(){ newMatch(); view.s = 'match'; render(); };
+}
+
+function scores(){
+  $('app').innerHTML =
+    backRow('home', 'رجوع إلى الصفحة السابقة') +
+    '<div class="card"><div class="ttl">📊 نتائجي</div>' +
+      '<div class="sub">النتيجة العامة: ' + pctTxt(allPct()) + '</div>' + pctBar(allPct()) + '</div>' +
+    BOOK.map(function(ch, ci){
+      return '<div class="card"><div class="ttl">' + ch.ic + ' الفصل ' + arD(ci+1) + ' — ' + esc(ch.n) + '</div>' +
+        '<div class="sub">نتيجة الفصل: ' + pctTxt(chPct(ci)) + '</div>' + pctBar(chPct(ci)) +
+        '<div style="margin-top:10px">' + ch.L.map(function(L, li){
+          var v = pctOf(ci, li);
+          return '<div class="srow"><span>' + esc(L.n) + '</span><span>' + pctTxt(v) + '</span></div>' + pctBar(v);
+        }).join('') + '</div></div>';
+    }).join('');
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener('click', function(e){
+  var el = e.target.closest && e.target.closest('[data-ch],[data-ls],[data-op],[data-go]');
+  if (!el) return;
+  var d = el.dataset;
+  if (d.go === 'scores'){
+    if (view.s !== 'scores') view.from = (view.s === 'home' ? 'home' : 'chapter');
+    view.s = 'scores'; return render();
+  }
+  if (d.go === 'settings'){
+    if (view.s !== 'settings') view.from = (view.s === 'home' ? 'home' : 'chapter');
+    view.s = 'settings'; return render();
+  }
+  if (d.go === 'home'){ view.s = 'home'; return render(); }
+  if (d.go === 'chapter'){ view.s = 'chapter'; return render(); }
+  if (d.ch !== undefined){ view.c = +d.ch; view.s = 'chapter'; return render(); }
+  if (d.ls !== undefined){ view.l = +d.ls; view.s = 'lesson'; return render(); }
+  if (d.op !== undefined) return answer(+d.op);
+});
+
+render();
+})();
+</script>
+</body>
+</html>
