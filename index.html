@@ -87,6 +87,11 @@
        border-radius:14px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
   .teams .tm.on{border-color:var(--grass);background:#eaf7ef}
   .dot{width:16px;height:16px;border-radius:50%;border:3px solid #000;display:inline-block}
+  .pats{display:flex;flex-wrap:wrap;gap:8px}
+  .pats .pt{background:#fff;border:2px solid var(--border);border-radius:14px;padding:6px 8px;
+       display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit;
+       font-weight:800;font-size:.68rem;color:var(--muted);width:76px}
+  .pats .pt.on{border-color:var(--grass);background:#eaf7ef;color:var(--grass)}
   .cols{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
   .cl{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);cursor:pointer}
   .cl.on{border-color:#141414;transform:scale(1.12)}
@@ -1364,34 +1369,67 @@ var COLORS = ['#c8102e','#e2571e','#f7d117','#8bc34a','#0f8a3c','#0bb39a','#1b63
               '#7b3fa0','#e05aa6','#8d6e63','#141414','#7a8a94','#ffffff'];
 function P(){ return S.player || (S.player = {}); }
 function hasPlayer(){ return !!(P().name); }
-function jersey(c1, c2, num, w){
-  w = w || 120;
-  var h = Math.round(w * 1.08);
-  var dark = (c1.toLowerCase() === '#ffffff' || c1.toLowerCase() === '#f7d117');
+var PATS = ['سادة','مخطط بالطول','مخطط بالعرض','شريط مائل','نصفان','سهم V','نجوم','مربعات','نقاط'];
+var jid = 0;
+function jersey(c1, c2, num, w, pat){
+  w = w || 120; pat = pat || 0;
+  var h = Math.round(w * 1.08), id = 'jc' + (++jid);
+  var D = 'M34 12 L46 6 Q60 18 74 6 L86 12 L112 30 L98 48 L88 41 V120 Q60 126 32 120 V41 L22 48 L8 30 Z';
+  var fill = '', i;
+  if (pat === 1) for (i = 0; i < 7; i++)
+    fill += '<rect x="' + (8 + i*32) + '" y="0" width="16" height="130" fill="' + c2 + '"/>';
+  else if (pat === 2) for (i = 0; i < 7; i++)
+    fill += '<rect x="0" y="' + (14 + i*18) + '" width="120" height="9" fill="' + c2 + '"/>';
+  else if (pat === 3)
+    fill += '<path d="M0 115 L95 0 L120 0 L0 130 Z" fill="' + c2 + '"/>' +
+            '<path d="M0 130 L120 10 L120 32 L22 130 Z" fill="' + c2 + '" opacity=".55"/>';
+  else if (pat === 4) fill += '<rect x="60" y="0" width="60" height="130" fill="' + c2 + '"/>';
+  else if (pat === 5) for (i = 0; i < 3; i++)
+    fill += '<path d="M0 ' + (10 + i*26) + ' L60 ' + (38 + i*26) + ' L120 ' + (10 + i*26) +
+            ' v14 L60 ' + (52 + i*26) + ' L0 ' + (24 + i*26) + ' Z" fill="' + c2 + '"/>';
+  else if (pat === 6) for (i = 0; i < 12; i++){
+    var sx = 18 + (i % 3) * 42 + (Math.floor(i/3) % 2 ? 12 : 0), sy = 18 + Math.floor(i / 3) * 34, pts = '', k;
+    for (k = 0; k < 10; k++){
+      var ang = Math.PI/2 + k * Math.PI/5, rad = (k % 2 ? 5 : 12);
+      pts += (sx + rad*Math.cos(ang)).toFixed(1) + ',' + (sy - rad*Math.sin(ang)).toFixed(1) + ' ';
+    }
+    fill += '<polygon points="' + pts + '" fill="' + c2 + '"/>';
+  }
+  else if (pat === 7) for (i = 0; i < 60; i++){
+    var r = Math.floor(i / 8), cc = i % 8;
+    if ((r + cc) % 2) fill += '<rect x="' + (cc*16) + '" y="' + (r*18) + '" width="16" height="18" fill="' + c2 + '"/>';
+  }
+  else if (pat === 8) for (i = 0; i < 48; i++){
+    var rr = Math.floor(i / 6);
+    fill += '<circle cx="' + (12 + (i % 6)*20 + (rr % 2 ? 10 : 0)) + '" cy="' + (14 + rr*16) +
+            '" r="4.5" fill="' + c2 + '"/>';
+  }
   return '<svg viewBox="0 0 120 130" width="' + w + '" height="' + h + '" aria-hidden="true">' +
-    '<path d="M34 12 L46 6 Q60 18 74 6 L86 12 L112 30 L98 48 L88 41 V120 Q60 126 32 120 V41 L22 48 L8 30 Z" ' +
-      'fill="' + c1 + '" stroke="' + c2 + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<defs><clipPath id="' + id + '"><path d="' + D + '"/></clipPath></defs>' +
+    '<g clip-path="url(#' + id + ')"><rect x="0" y="0" width="120" height="130" fill="' + c1 + '"/>' + fill + '</g>' +
+    '<path d="' + D + '" fill="none" stroke="' + c2 + '" stroke-width="4" stroke-linejoin="round"/>' +
     '<path d="M46 6 Q60 18 74 6" fill="none" stroke="' + c2 + '" stroke-width="5"/>' +
-    '<text x="60" y="92" text-anchor="middle" font-size="46" font-weight="900" ' +
-      'fill="' + (dark ? c2 : '#ffffff') + '" font-family="system-ui">' + arD(num || 10) + '</text></svg>';
+    '<circle cx="60" cy="84" r="27" fill="#ffffff" opacity=".92" stroke="' + c2 + '" stroke-width="2"/>' +
+    '<text x="60" y="99" text-anchor="middle" font-size="40" font-weight="900" ' +
+      'fill="#14241d" font-family="system-ui">' + arD(num || 10) + '</text></svg>';
 }
 function playerCard(){
   var p = P();
   if (!p.name) return '';
-  return '<div class="pcard">' + jersey(p.c1, p.c2, p.num, 72) +
+  return '<div class="pcard">' + jersey(p.c1, p.c2, p.num, 72, p.pat) +
     '<div><div class="pname">' + esc(p.name) + '</div>' +
     '<div class="pteam">' + esc(p.team || '') + ' · القميص رقم ' + arD(p.num || 10) + '</div>' +
     '<div class="pteam">أهدافك: ' + arD(S.goals || 0) + ' · نتيجتك العامة ' + arD(allPct()) + ' من ١٠٠</div></div></div>';
 }
 function setup(){
   var p = P(), tmp = { name:p.name || '', num:p.num || 10, team:p.team || TEAMS[0].n,
-                       c1:p.c1 || TEAMS[0].c1, c2:p.c2 || TEAMS[0].c2 };
+                       c1:p.c1 || TEAMS[0].c1, c2:p.c2 || TEAMS[0].c2, pat:p.pat || 0 };
   function draw(){
     $('app').innerHTML =
       (hasPlayer() ? backRow(view.from || 'home', 'رجوع إلى الصفحة السابقة') : '') +
       '<div class="card"><div class="ttl">🧢 بطاقة اللاعب</div>' +
         '<div class="sub">اكتب اسمك، واختر فريقك ورقم قميصك ولونه.</div>' +
-        '<div style="text-align:center;margin:10px 0">' + jersey(tmp.c1, tmp.c2, tmp.num, 140) + '</div>' +
+        '<div style="text-align:center;margin:10px 0">' + jersey(tmp.c1, tmp.c2, tmp.num, 150, tmp.pat) + '</div>' +
         '<label class="lb">اسمك</label>' +
         '<input class="inp" id="pn" maxlength="22" placeholder="اكتب اسمك هنا" value="' + esc(tmp.name) + '">' +
         '<label class="lb">رقم القميص (١ إلى ٩٩)</label>' +
@@ -1401,6 +1439,11 @@ function setup(){
         TEAMS.map(function(t, i){
           return '<button class="tm' + (t.n === tmp.team ? ' on' : '') + '" data-t="' + i + '">' +
             '<span class="dot" style="background:' + t.c1 + ';border-color:' + t.c2 + '"></span>' + t.n + '</button>';
+        }).join('') + '</div></div>' +
+      '<div class="card"><div class="ttl">شكل القميص</div>' +
+        '<div class="pats">' + PATS.map(function(nm, pi){
+          return '<button class="pt' + (pi === tmp.pat ? ' on' : '') + '" data-p="' + pi + '">' +
+            jersey(tmp.c1, tmp.c2, tmp.num, 54, pi) + '<span>' + nm + '</span></button>';
         }).join('') + '</div></div>' +
       '<div class="card"><div class="ttl">لون القميص</div>' +
         '<div class="sub">اختر أي لون تحبّه، ولو كان غير لون فريقك.</div>' +
@@ -1417,6 +1460,9 @@ function setup(){
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(b){
       b.onclick = function(){ var t = TEAMS[+b.dataset.t]; tmp.team = t.n; tmp.c1 = t.c1; tmp.c2 = t.c2; draw(); };
     });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function(b){
+      b.onclick = function(){ tmp.pat = +b.dataset.p; draw(); };
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-c1]'), function(b){
       b.onclick = function(){ tmp.c1 = b.dataset.c1; draw(); };
     });
@@ -1425,7 +1471,7 @@ function setup(){
     });
     $('psave').onclick = function(){
       if (!tmp.name.trim()){ $('pn').focus(); $('pn').style.borderColor = '#c0392b'; return; }
-      S.player = { name:tmp.name.trim(), num:tmp.num, team:tmp.team, c1:tmp.c1, c2:tmp.c2 };
+      S.player = { name:tmp.name.trim(), num:tmp.num, team:tmp.team, c1:tmp.c1, c2:tmp.c2, pat:tmp.pat };
       save(); sndOk(); view.s = 'home'; render();
     };
   }
