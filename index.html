@@ -50,6 +50,13 @@
   .lesson .nm{flex:1;font-size:.86rem;font-weight:800;line-height:1.5}
   .stars{flex:none;font-size:.85rem;letter-spacing:1px}
   .q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:800}
+  .board{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+         background:#14241d;color:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:.82rem}
+  .board .num{font-size:1.15rem;letter-spacing:1px;direction:ltr}
+  .board.big{font-size:1rem;margin:4px 0 10px}
+  .board.big .num{font-size:2rem}
+  .board .sideA{color:#8ff0b4}
+  .board .sideB{color:#ffd0d0}
   .pitch{display:flex;gap:4px;margin:10px 0 0}
   .pitch i{flex:1;height:7px;border-radius:999px;background:#dfe7e2}
   .pitch i.ok{background:#14b35b}
@@ -886,8 +893,8 @@ function saveMatch(){
     localStorage.setItem(MKEY, JSON.stringify({
       c: view.c, l: view.l,
       i: M.locked ? M.i + 1 : M.i,        // الكرة التي يُستأنف منها
-      score: M.score, marks: M.marks, streak: M.locked ? M.streak : M.streak,
-      n: M.n, qs: M.qs
+      score: M.score, against: M.against || 0, rival: M.rival, rc1: M.rc1, rc2: M.rc2,
+      marks: M.marks, streak: M.streak, n: M.n, qs: M.qs
     }));
   } catch(e){}
 }
@@ -901,7 +908,8 @@ function liveMatch(){
 function clearMatch(){ try { localStorage.removeItem(MKEY); } catch(e){} }
 function resumeMatch(d){
   view.c = d.c; view.l = d.l;
-  M = { qs:d.qs, i:d.i, score:d.score, marks:d.marks || [], locked:false, n:d.n, streak:d.streak || 0 };
+  M = { qs:d.qs, i:d.i, score:d.score, against:d.against || 0, marks:d.marks || [], locked:false,
+        n:d.n, streak:d.streak || 0, rival:d.rival || 'الخصم', rc1:d.rc1 || '#c8102e', rc2:d.rc2 || '#ffffff' };
   view.s = 'match'; render();
 }
 function keepBest(){                        // يحفظ أفضل نتيجة فور كل هدف، فلا يضيع التقدّم بالخروج
@@ -1087,7 +1095,10 @@ function newMatch(){
     qs.push(g());
   });
   clearMatch();
-  M = { qs:qs, i:0, score:0, marks:[], locked:false, n:qs.length, streak:0 };
+  var others = TEAMS.filter(function(t){ return t.n !== (P().team || ''); });
+  var rv = others[rnd(0, others.length-1)];
+  M = { qs:qs, i:0, score:0, against:0, marks:[], locked:false, n:qs.length, streak:0,
+        rival:rv.n, rc1:rv.c1, rc2:rv.c2 };
 }
 
 /* ثلاث دقائق لكل سؤال */
@@ -1130,6 +1141,7 @@ function timeUp(){
   if (M.locked) return;
   M.locked = true;
   M.streak = 0;
+  M.against = (M.against || 0) + 1;
   sndNo();
   M.marks[M.i] = 0;
   saveMatch();
@@ -1144,7 +1156,10 @@ function match(){
     backRow('chapter', 'إنهاء المباراة') +
     '<div class="card">' +
       '<div class="q-head"><span>' + esc(BOOK[view.c].L[view.l].n) + '</span>' +
-        '<span>الكرة ' + arD(M.i+1) + ' من ' + arD(M.n) + ' · أهداف ' + arD(M.score) + '</span></div>' +
+        '<span>الكرة ' + arD(M.i+1) + ' من ' + arD(M.n) + '</span></div>' +
+      '<div class="board"><span class="sideA">' + esc(P().name || 'أنت') + '</span>' +
+        '<span class="num">' + arD(M.score) + ' — ' + arD(M.against || 0) + '</span>' +
+        '<span class="sideB">' + esc(M.rival || 'الخصم') + '</span></div>' +
       '<div class="pitch">' + M.qs.map(function(_, i){
         var c = M.marks[i] === 1 ? ' ok' : (M.marks[i] === 0 ? ' no' : '');
         return '<i class="' + c.trim() + '"></i>'; }).join('') + '</div>' +
@@ -1165,7 +1180,7 @@ function answer(k){
   var q = M.qs[M.i], ok = q.opts[k].ok;
   M.marks[M.i] = ok ? 1 : 0;
   if (ok){ M.score++; M.streak = (M.streak || 0) + 1; S.goals = (S.goals || 0) + 1; save(); sndOk(); }
-  else { M.streak = 0; sndNo(); }
+  else { M.streak = 0; M.against = (M.against || 0) + 1; sndNo(); }
   keepBest(); saveMatch();
   var btns = document.querySelectorAll('#opts .opt');
   if (btns[k]) btns[k].dataset.chosen = '1';
@@ -1180,16 +1195,24 @@ function answer(k){
 function result(){
   var st = starsOf(M.score, M.n), key = view.c + '-' + view.l;
   if (M.score > (S.best[key] || 0)){ S.best[key] = M.score; save(); }
-  if (st >= 2) sndOk();
-  var msg = M.score === M.n ? 'مباراة كاملة! لم تُضِع كرة واحدة. أحسنتَ يا بطل 🏆'
-          : (M.score >= Math.ceil(M.n*0.8) ? 'مباراة قوية — بقيت خطوة على الكمال.'
-          : (M.score >= passMark(M.n) ? 'فزتَ بالمباراة، وأمامك ما تحسّنه.'
-          : 'خسارة هذه المرة. أعد المباراة وستتحسّن — الأسئلة تتغيّر.'));
+  if (M.score > (M.against || 0)) sndOk();
+  var ag = M.against || 0, res = M.score > ag ? 'w' : (M.score === ag ? 'd' : 'l');
+  S.rec = S.rec || { w:0, d:0, l:0 };
+  S.rec[res]++; S.conceded = (S.conceded || 0) + ag; save();
+  var msg = M.score === M.n ? 'شِباكُك نظيفة! فوزٌ كامل، أحسنتَ يا بطل 🏆'
+          : (res === 'w' ? 'فوزٌ جميل ⚽ واصِلْ على هذا المستوى.'
+          : (res === 'd' ? 'تعادل — كرةٌ واحدة كانت تكفي للفوز.'
+          : 'خسارة هذه المرة، وأنت أقوى منها. أعِدِ المباراة والأسئلة تتغيّر.'));
   var last = view.l + 1 >= BOOK[view.c].L.length;
   $('app').innerHTML =
     backRow('chapter', 'رجوع إلى مباريات الفصل') +
     '<div class="card res">' +
-      '<div class="sc">' + arD(M.score) + ' <span style="font-size:1rem;color:var(--muted)">/ ' + arD(M.n) + '</span></div>' +
+      '<div class="board big"><span class="sideA">' + esc(P().name || 'أنت') + '</span>' +
+        '<span class="num">' + arD(M.score) + ' — ' + arD(ag) + '</span>' +
+        '<span class="sideB">' + esc(M.rival || 'الخصم') + '</span></div>' +
+      '<div class="sub" style="font-weight:900;color:' +
+        (res === 'w' ? 'var(--grass)' : (res === 'd' ? '#b8860b' : 'var(--red)')) + '">' +
+        (res === 'w' ? 'فوز' : (res === 'd' ? 'تعادل' : 'خسارة')) + '</div>' +
       '<div class="st" style="color:' + (st ? 'var(--gold)' : '#cfd8d3') + '">' + starTxt(st) + '</div>' +
       '<div class="sub" style="font-weight:800">' + (P().name ? esc(P().name) + '، ' : '') + msg + '</div>' +
       '<div class="sub">نتيجة هذه المباراة: ' + pctTxt(Math.round(M.score / M.n * 100)) +
@@ -1232,7 +1255,7 @@ function settings(){
       '<button class="btn alt" id="rstNo">لا، تراجع</button>';
     $('rstNo').onclick = function(){ $('rstbox').innerHTML = ''; };
     $('rstYes').onclick = function(){
-      S = { best:{}, goals:0, snd:S.snd, player:S.player };
+      S = { best:{}, goals:0, conceded:0, rec:{w:0,d:0,l:0}, snd:S.snd, player:S.player };
       try { localStorage.removeItem(KEY); } catch(e){}
       save();
       M = null; view = { s:'home', c:0, l:0 };
@@ -1419,7 +1442,10 @@ function playerCard(){
   return '<div class="pcard">' + jersey(p.c1, p.c2, p.num, 72, p.pat) +
     '<div><div class="pname">' + esc(p.name) + '</div>' +
     '<div class="pteam">' + esc(p.team || '') + ' · القميص رقم ' + arD(p.num || 10) + '</div>' +
-    '<div class="pteam">أهدافك: ' + arD(S.goals || 0) + ' · نتيجتك العامة ' + arD(allPct()) + ' من ١٠٠</div></div></div>';
+    '<div class="pteam">أهدافك ' + arD(S.goals || 0) + ' · عليك ' + arD(S.conceded || 0) +
+    ' · نتيجتك العامة ' + arD(allPct()) + ' من ١٠٠</div>' +
+    '<div class="pteam">فوز ' + arD((S.rec||{}).w || 0) + ' · تعادل ' + arD((S.rec||{}).d || 0) +
+    ' · خسارة ' + arD((S.rec||{}).l || 0) + '</div></div></div>';
 }
 function setup(){
   var p = P(), tmp = { name:p.name || '', num:p.num || 10, team:p.team || TEAMS[0].n,
