@@ -75,6 +75,21 @@
   .fb{margin-top:13px;padding:12px 14px;border-radius:14px;font-size:.88rem;font-weight:800;line-height:1.8}
   .fb.ok{background:#e7f8ee;color:#0b5c30;border:1px solid #9fe0bb}
   .fb.no{background:#fdeef1;color:#8f1d35;border:1px solid #f0c3cd}
+  .pcard{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);
+         border-radius:18px;padding:12px 14px;margin-bottom:12px}
+  .pname{font-weight:900;font-size:1.05rem}
+  .pteam{font-size:.8rem;color:var(--muted);font-weight:700;margin-top:2px}
+  .lb{display:block;font-weight:800;font-size:.85rem;margin:12px 0 6px}
+  .inp{width:100%;box-sizing:border-box;padding:12px;border:2px solid var(--border);border-radius:14px;
+       font-size:1rem;font-family:inherit;font-weight:700}
+  .teams{display:flex;flex-wrap:wrap;gap:8px}
+  .teams .tm{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--border);
+       border-radius:14px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+  .teams .tm.on{border-color:var(--grass);background:#eaf7ef}
+  .dot{width:16px;height:16px;border-radius:50%;border:3px solid #000;display:inline-block}
+  .cols{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .cl{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);cursor:pointer}
+  .cl.on{border-color:#141414;transform:scale(1.12)}
   .brow{display:flex;gap:8px;margin-bottom:4px}
   .brow .back{flex:1;margin:0}
   .pbar{display:block;height:9px;background:#e6ece9;border-radius:9px;overflow:hidden;margin-top:6px}
@@ -978,6 +993,8 @@ function praise(){
 var view = { s:'home', c:0, l:0 }, M = null;
 
 function render(){
+  if (!hasPlayer() && view.s !== 'setup'){ view.s = 'setup'; }
+  if (view.s === 'setup') return setup();
   if (view.s !== 'match') stopTimer();
   $('totGoals').textContent = arD(S.goals || 0);
   if (view.s === 'home') return home();
@@ -999,6 +1016,7 @@ function home(){
       '<div class="sub">' + esc(BOOK[live.c].L[live.l].n) + ' — الفصل ' + arD(live.c+1) +
       ' · توقّفتَ عند الكرة ' + arD(live.i + 1) + ' من ' + arD(live.n) + '</div>' +
       '<button class="btn" id="homeResume">تابِع المباراة ▶</button></div>' : '') +
+    playerCard() +
     '<div class="card"><div class="ttl">المواسم الستة</div>' +
       '<div class="sub">كل فصل موسم، وكل درس مباراة من ' + arD(PER_MATCH) +
       ' كرات، وتُختم بمباراة نهائية من ' + arD(FINAL_N) + ' كرة تجمع اختبار منتصف الفصل واختبار الفصل والتراكمي.</div>' +
@@ -1168,7 +1186,7 @@ function result(){
     '<div class="card res">' +
       '<div class="sc">' + arD(M.score) + ' <span style="font-size:1rem;color:var(--muted)">/ ' + arD(M.n) + '</span></div>' +
       '<div class="st" style="color:' + (st ? 'var(--gold)' : '#cfd8d3') + '">' + starTxt(st) + '</div>' +
-      '<div class="sub" style="font-weight:800">' + msg + '</div>' +
+      '<div class="sub" style="font-weight:800">' + (P().name ? esc(P().name) + '، ' : '') + msg + '</div>' +
       '<div class="sub">نتيجة هذه المباراة: ' + pctTxt(Math.round(M.score / M.n * 100)) +
       ' · أفضل نتيجة لك في الدرس: ' + pctTxt(pctOf(view.c, view.l)) + '</div>' +
       '<div class="tip">' + esc(BOOK[view.c].L[view.l].n) + '</div>' +
@@ -1189,6 +1207,10 @@ function settings(){
     '<div class="card"><div class="ttl">⚙️ الإعدادات</div>' +
       '<div class="sub">أهدافك: <b>' + arD(S.goals || 0) + '</b> · المباريات التي أنهيتها: <b>' +
       arD(done) + ' من ' + arD(tot) + '</b></div></div>' +
+    '<div class="card"><div class="ttl">🧢 بطاقة اللاعب</div>' +
+      '<div class="sub">' + esc(P().name || '') + ' · ' + esc(P().team || '') +
+      ' · القميص رقم ' + arD(P().num || 10) + '</div>' +
+      '<button class="btn alt" data-go="setup">تعديل الاسم والفريق واللون</button></div>' +
     '<div class="card"><div class="ttl">🔊 الصوت</div>' +
       '<div class="sub">تصفيقٌ عند الإجابة الصحيحة، وصوت تنبيهٍ عند الخطأ.</div>' +
       '<button class="btn alt" id="sndT">' + (soundOn() ? 'الصوت: مفعَّل — اضغط للإيقاف 🔊' : 'الصوت: متوقّف — اضغط للتشغيل 🔇') + '</button></div>' +
@@ -1205,7 +1227,7 @@ function settings(){
       '<button class="btn alt" id="rstNo">لا، تراجع</button>';
     $('rstNo').onclick = function(){ $('rstbox').innerHTML = ''; };
     $('rstYes').onclick = function(){
-      S = { best:{}, goals:0, snd:S.snd };
+      S = { best:{}, goals:0, snd:S.snd, player:S.player };
       try { localStorage.removeItem(KEY); } catch(e){}
       save();
       M = null; view = { s:'home', c:0, l:0 };
@@ -1326,11 +1348,99 @@ function scores(){
     }).join('');
 }
 
+/* ============ بطاقة اللاعب: الاسم والرقم والفريق ============ */
+var TEAMS = [
+  {n:'النصر',   c1:'#f7d117', c2:'#17388f'},
+  {n:'الاتحاد', c1:'#f7d117', c2:'#141414'},
+  {n:'الأهلي',  c1:'#0f8a3c', c2:'#ffffff'},
+  {n:'الهلال',  c1:'#0b3fa8', c2:'#ffffff'},
+  {n:'الشباب',  c1:'#ffffff', c2:'#141414'},
+  {n:'الاتفاق', c1:'#d81e2c', c2:'#ffffff'},
+  {n:'الرائد',  c1:'#c8102e', c2:'#0b2a5b'},
+  {n:'النجمة',  c1:'#1b63b5', c2:'#ffffff'},
+  {n:'التعاون', c1:'#f7d117', c2:'#0b3fa8'}
+];
+var COLORS = ['#c8102e','#e2571e','#f7d117','#8bc34a','#0f8a3c','#0bb39a','#1b63b5','#17388f',
+              '#7b3fa0','#e05aa6','#8d6e63','#141414','#7a8a94','#ffffff'];
+function P(){ return S.player || (S.player = {}); }
+function hasPlayer(){ return !!(P().name); }
+function jersey(c1, c2, num, w){
+  w = w || 120;
+  var h = Math.round(w * 1.08);
+  var dark = (c1.toLowerCase() === '#ffffff' || c1.toLowerCase() === '#f7d117');
+  return '<svg viewBox="0 0 120 130" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+    '<path d="M34 12 L46 6 Q60 18 74 6 L86 12 L112 30 L98 48 L88 41 V120 Q60 126 32 120 V41 L22 48 L8 30 Z" ' +
+      'fill="' + c1 + '" stroke="' + c2 + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M46 6 Q60 18 74 6" fill="none" stroke="' + c2 + '" stroke-width="5"/>' +
+    '<text x="60" y="92" text-anchor="middle" font-size="46" font-weight="900" ' +
+      'fill="' + (dark ? c2 : '#ffffff') + '" font-family="system-ui">' + arD(num || 10) + '</text></svg>';
+}
+function playerCard(){
+  var p = P();
+  if (!p.name) return '';
+  return '<div class="pcard">' + jersey(p.c1, p.c2, p.num, 72) +
+    '<div><div class="pname">' + esc(p.name) + '</div>' +
+    '<div class="pteam">' + esc(p.team || '') + ' · القميص رقم ' + arD(p.num || 10) + '</div>' +
+    '<div class="pteam">أهدافك: ' + arD(S.goals || 0) + ' · نتيجتك العامة ' + arD(allPct()) + ' من ١٠٠</div></div></div>';
+}
+function setup(){
+  var p = P(), tmp = { name:p.name || '', num:p.num || 10, team:p.team || TEAMS[0].n,
+                       c1:p.c1 || TEAMS[0].c1, c2:p.c2 || TEAMS[0].c2 };
+  function draw(){
+    $('app').innerHTML =
+      (hasPlayer() ? backRow(view.from || 'home', 'رجوع إلى الصفحة السابقة') : '') +
+      '<div class="card"><div class="ttl">🧢 بطاقة اللاعب</div>' +
+        '<div class="sub">اكتب اسمك، واختر فريقك ورقم قميصك ولونه.</div>' +
+        '<div style="text-align:center;margin:10px 0">' + jersey(tmp.c1, tmp.c2, tmp.num, 140) + '</div>' +
+        '<label class="lb">اسمك</label>' +
+        '<input class="inp" id="pn" maxlength="22" placeholder="اكتب اسمك هنا" value="' + esc(tmp.name) + '">' +
+        '<label class="lb">رقم القميص (١ إلى ٩٩)</label>' +
+        '<input class="inp" id="pnum" type="number" min="1" max="99" value="' + tmp.num + '">' +
+      '</div>' +
+      '<div class="card"><div class="ttl">فريقك</div><div class="teams">' +
+        TEAMS.map(function(t, i){
+          return '<button class="tm' + (t.n === tmp.team ? ' on' : '') + '" data-t="' + i + '">' +
+            '<span class="dot" style="background:' + t.c1 + ';border-color:' + t.c2 + '"></span>' + t.n + '</button>';
+        }).join('') + '</div></div>' +
+      '<div class="card"><div class="ttl">لون القميص</div>' +
+        '<div class="sub">اختر أي لون تحبّه، ولو كان غير لون فريقك.</div>' +
+        '<div class="cols">' + COLORS.map(function(c){
+          return '<button class="cl' + (c === tmp.c1 ? ' on' : '') + '" data-c1="' + c + '" style="background:' + c + '"></button>';
+        }).join('') + '</div>' +
+        '<label class="lb">لون الخطوط والرقم</label>' +
+        '<div class="cols">' + COLORS.map(function(c){
+          return '<button class="cl' + (c === tmp.c2 ? ' on' : '') + '" data-c2="' + c + '" style="background:' + c + '"></button>';
+        }).join('') + '</div></div>' +
+      '<button class="btn" id="psave">حفظ وابدأ اللعب ⚽</button>';
+    $('pn').oninput  = function(){ tmp.name = this.value; };
+    $('pnum').oninput = function(){ tmp.num = Math.max(1, Math.min(99, +this.value || 1)); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(b){
+      b.onclick = function(){ var t = TEAMS[+b.dataset.t]; tmp.team = t.n; tmp.c1 = t.c1; tmp.c2 = t.c2; draw(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-c1]'), function(b){
+      b.onclick = function(){ tmp.c1 = b.dataset.c1; draw(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-c2]'), function(b){
+      b.onclick = function(){ tmp.c2 = b.dataset.c2; draw(); };
+    });
+    $('psave').onclick = function(){
+      if (!tmp.name.trim()){ $('pn').focus(); $('pn').style.borderColor = '#c0392b'; return; }
+      S.player = { name:tmp.name.trim(), num:tmp.num, team:tmp.team, c1:tmp.c1, c2:tmp.c2 };
+      save(); sndOk(); view.s = 'home'; render();
+    };
+  }
+  draw();
+}
+
 /* ============ الأحداث ============ */
 document.addEventListener('click', function(e){
   var el = e.target.closest && e.target.closest('[data-ch],[data-ls],[data-op],[data-go]');
   if (!el) return;
   var d = el.dataset;
+  if (d.go === 'setup'){
+    if (view.s !== 'setup') view.from = (view.s === 'home' ? 'home' : 'settings');
+    view.s = 'setup'; return render();
+  }
   if (d.go === 'scores'){
     if (view.s !== 'scores') view.from = (view.s === 'home' ? 'home' : 'chapter');
     view.s = 'scores'; return render();
