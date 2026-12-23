@@ -52,7 +52,7 @@
   .q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:800}
   .board{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
          background:#14241d;color:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:.82rem}
-  .board .num{font-size:1.15rem;letter-spacing:1px;direction:ltr}
+  .board .num{font-size:1.15rem;letter-spacing:1px}
   .board.big{font-size:1rem;margin:4px 0 10px}
   .board.big .num{font-size:2rem}
   .board .sideA{color:#8ff0b4}
@@ -63,7 +63,7 @@
   .pitch i.no{background:var(--red)}
   .qbox{background:#fff;border:2px solid var(--border);border-radius:18px;padding:18px 15px;margin-top:14px;
     font-size:1.08rem;font-weight:800;line-height:2.1;text-align:center}
-  .qbox .big{display:block;font-size:1.7rem;font-weight:900;letter-spacing:2px;margin:8px 0;direction:ltr}
+  .qbox .big{display:block;font-size:1.7rem;font-weight:900;letter-spacing:2px;margin:8px 0}
   .tm{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:.78rem;font-weight:900;color:var(--muted)}
   .tm .trail{flex:1;height:8px;border-radius:999px;background:#e3eae6;overflow:hidden}
   .tm .trail i{display:block;height:100%;width:100%;border-radius:999px;
@@ -202,7 +202,7 @@ function analytic(n){
     var d = +s.charAt(i), p = Math.pow(10, s.length-1-i);
     if (d) parts.push(arD(d*p));
   }
-  return '<span dir="ltr" style="display:inline-block">' + parts.join(' + ') + '</span>';
+  return '<span style="display:inline-block">' + parts.join(' + ') + '</span>';
 }
 // الصيغة اللفظية
 var W1   = ['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
@@ -295,7 +295,7 @@ function g13(){
   if (b < 0) b = a + 500;
   var ans = a > b ? '&gt;' : (a < b ? '&lt;' : '=');
   return Q('قارِنْ بين العددين، واكتب الإشارة المناسبة في ◻ :' +
-    big('<span dir="ltr">' + arD(a) + ' ◻ ' + arD(b) + '</span>'),
+    big(arD(a) + ' ◻ ' + arD(b)),
     txtOpts(ans, ['&gt;','&lt;','='].filter(function(x){ return x !== ans; })),
     'نقارن المنازل من اليسار، وأول منزلة تختلف تحسم المقارنة. وفتحة الإشارة إلى العدد الأكبر.');
 }
@@ -1275,14 +1275,17 @@ function pvTable(n){
   var NM = ['الآحاد','العشرات','المئات','آحاد الألوف','عشرات الألوف','مئات الألوف',
             'آحاد الملايين','عشرات الملايين','مئات الملايين'];
   var S = String(n), head = [], row = [];
-  for (var i = 0; i < S.length; i++){ head.push(NM[S.length-1-i]); row.push(arD(S.charAt(i))); }
+  for (var i = S.length - 1; i >= 0; i--){        // من اليمين: الآحاد أولاً
+    head.push(NM[S.length - 1 - i]);
+    row.push(arD(S.charAt(i)));
+  }
   return tbl(head, [row]);
 }
 var IDEA = {
 '0-0': 'لكلِّ رقمٍ في العدد <b>منزلة</b>، وقيمته تتغيّر بتغيّر منزلته. والأعداد تُقرأ دورات: دورة الواحدات ثم دورة الألوف.' + pvTable(236504) + 'قيمة الرقم ٣ هنا ٣٠٠٠٠ لأنه في <b>عشرات الألوف</b>. وللعدد ثلاث صيغ: القياسية ٢٣٦٥٠٤ ، والتحليلية ٢٠٠٠٠٠ + ٣٠٠٠٠ + ٦٠٠٠ + ٥٠٠ + ٤ ، واللفظية: مئتان وستة وثلاثون ألفاً وخمس مئة وأربعة.',
 '0-1': 'بعد دورة الألوف تأتي <b>دورة الملايين</b>: آحاد الملايين ثم عشراتها ثم مئاتها.' + pvTable(45378201) + 'الرقم ٥ في آحاد الملايين فقيمته ٥٠٠٠٠٠٠ ، والرقم ٤ في عشرات الملايين فقيمته ٤٠٠٠٠٠٠٠.',
 '0-2': 'الخطوات الأربع لحل أي مسألة: <b>أفهم</b> ماذا أعطتني المسألة وماذا تطلب · <b>أخطط</b> أي عملية أستعمل · <b>أحل</b> · <b>أتحقق</b> هل الإجابة معقولة.',
-'0-3': 'للمقارنة نبدأ من <b>أكبر منزلة</b> ونقارن منزلة بمنزلة، وأوّل منزلة تختلف تحسم المقارنة.' + big('<span dir="ltr">٥٢٣٤٠ &gt; ٥٢٢٩٩</span>') + 'فتحة الإشارة تتّجه دائماً إلى العدد الأكبر.',
+'0-3': 'للمقارنة نبدأ من <b>أكبر منزلة</b> ونقارن منزلة بمنزلة، وأوّل منزلة تختلف تحسم المقارنة.' + big('٥٢٣٤٠ &gt; ٥٢٢٩٩') + 'فتحة الإشارة تتّجه دائماً إلى العدد الأكبر.',
 '0-4': 'الترتيب مقارنةٌ متكرّرة: نقارن الأعداد مثنى مثنى ثم نصفّها تصاعدياً (من الأصغر إلى الأكبر) أو تنازلياً. وعلى خط الأعداد: ما كان إلى اليمين أكبر.',
 '0-5': 'التقريب: ننظر إلى الرقم الذي <b>على يمين</b> منزلة التقريب؛ إن كان ٥ فأكثر زدنا واحداً على منزلة التقريب، وإن كان أقل تركناها، ثم نجعل ما بعدها أصفاراً.' + big('٤٧٦٣ ← أقرب مئة ← ٤٨٠٠'),
 '0-6': 'ليست كل مسألة تُحلّ بالطريقة نفسها: بعضها جدول، وبعضها تخمين وتحقّق، وبعضها رسم أو عمل نمط. اقرأ المسألة أولاً ثم اختر الخطة.',
